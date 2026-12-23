@@ -83,7 +83,7 @@ python3 -m http.server 8000
 仓库已开启 GitHub Pages，访问：
 
 ```
-https://yunfan857.github.io/painting-video-language/画面词典.html
+https://yunfan857.github.io/painting-video-language/
 ```
 
 **方式四：部署到自己的站点**
@@ -95,6 +95,7 @@ https://yunfan857.github.io/painting-video-language/画面词典.html
 | 文件 | 作用 |
 |---|---|
 | `画面词典.html` | 主程序。词库数据、界面、交互全部内联在这一个文件里 |
+| `index.html` | GitHub Pages 入口页，1 秒后自动跳转到 `画面词典.html` |
 | `分级扩写清单.md` | 第一轮扩写记录：从 522 条到 875 条，确立「一级分类 → 二级细分」两级结构 |
 | `分类扩写清单.md` | 第二轮扩写记录：新增 5 个一级分类、19 个二级细分、68 条词，总数到 943 |
 | `新增词汇清单.md` | 早期新增 50 条词汇的记录，含逐条查重与版权安全判定 |
