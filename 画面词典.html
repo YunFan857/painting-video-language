@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="面向零基础创作者的绘画与视频提示词词典：查词、听懂、收藏，并组合成自己的提示词。">
+  <title>画面词典 · 把想象说成画面</title>
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap">
+  <style>
+    :root{--paper:#f4f2eb;--card:#fffdf8;--ink:#202521;--muted:#6e746d;--line:#dcded5;--accent:#e95c38;--accent-soft:#f9ded3;--green:#1f5a4c;--green-soft:#dce9df;--blue:#3056c7;--shadow:0 18px 50px rgba(35,43,34,.08);--radius:20px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}button,input,textarea,select{font:inherit}button,a{touch-action:manipulation}button{color:inherit}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(48,86,199,.28);outline-offset:3px}::selection{background:var(--accent-soft)}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(244,242,235,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1500px;margin:auto;min-height:72px;padding:0 28px;display:flex;align-items:center;gap:22px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.03em;white-space:nowrap}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--ink);color:#fff;display:grid;place-items:center;transform:rotate(-4deg)}.brand-mark svg{width:23px;height:23px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:600;line-height:1}.brand-name{font-family:"Noto Serif SC",serif;font-size:19px;line-height:1.25}
+    .top-search{flex:1;max-width:610px;position:relative}.top-search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;color:var(--muted)}.top-search input{width:100%;height:44px;border:1px solid var(--line);border-radius:99px;background:#fffdf8;padding:0 76px 0 44px;color:var(--ink)}.top-search kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 7px;background:var(--paper)}
+    .top-actions{margin-left:auto;display:flex;align-items:center;gap:8px}.icon-btn,.menu-btn{border:0;background:transparent;cursor:pointer;border-radius:10px;padding:9px 12px;display:inline-flex;align-items:center;gap:7px}.icon-btn:hover,.menu-btn:hover{background:#e9e8e0}.icon-btn svg{width:19px;height:19px}.menu-btn{display:none}
+    .layout{max-width:1500px;margin:auto;display:grid;grid-template-columns:218px minmax(0,1fr);gap:36px;padding:0 28px 90px}.sidebar{position:sticky;top:72px;height:calc(100vh - 72px);padding:30px 0 24px;overflow:auto}.side-label{font-size:11px;color:var(--muted);letter-spacing:.16em;margin:18px 14px 9px;font-weight:700}.side-nav{display:grid;gap:5px}.nav-link{border:0;background:transparent;text-align:left;padding:10px 13px;border-radius:11px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:14px;color:#525a52}.nav-link svg{width:18px;height:18px}.nav-link:hover{background:#e9e8e0}.nav-link.active{background:var(--ink);color:#fff}.nav-link .count{margin-left:auto;font-size:11px;opacity:.65}.side-note{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.55)}.side-note strong{font-family:"Noto Serif SC",serif;font-size:14px}.side-note p{font-size:12px;color:var(--muted);margin:6px 0 0}.main{min-width:0}.view{display:none;padding-top:36px}.view.active{display:block;animation:rise .35s ease}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+    .hero{position:relative;overflow:hidden;border-radius:28px;background:var(--green);color:#f9f6ed;padding:52px 50px 46px;min-height:340px;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:center}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 15%,rgba(255,206,128,.2),transparent 32%),linear-gradient(120deg,transparent 55%,rgba(255,255,255,.04));pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.eyebrow:before{content:"";width:22px;height:2px;background:currentColor}.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(36px,4.4vw,66px);line-height:1.18;letter-spacing:-.04em;margin:18px 0 20px;max-width:750px}.hero h1 em{font-style:normal;color:#ffbe8f}.hero-copy{position:relative;z-index:1}.hero-copy>p{max-width:620px;color:#d7e0d8;font-size:16px;margin:0 0 26px}.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}.btn{border:1px solid transparent;border-radius:12px;padding:11px 17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;transition:.2s}.btn svg{width:17px;height:17px}.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:#d94c29;transform:translateY(-1px)}.btn-light{background:#f8f5ec;color:var(--green)}.btn-ghost-light{border-color:rgba(255,255,255,.3);color:#fff;background:transparent}.btn-outline{border-color:var(--line);background:var(--card)}.btn-outline:hover{border-color:#a9afa5;background:#fff}.btn-dark{background:var(--ink);color:#fff}.btn-small{padding:7px 11px;font-size:12px;border-radius:9px}
+    .hero-art{position:relative;height:250px}.frame{position:absolute;border:1px solid rgba(255,255,255,.45);border-radius:9px;background:rgba(255,255,255,.07);backdrop-filter:blur(3px);display:grid;place-items:center;color:#fff}.frame span{font-family:"Noto Serif SC",serif;font-size:13px;letter-spacing:.12em}.frame-a{width:180px;height:220px;right:34px;top:4px;transform:rotate(7deg);background:linear-gradient(155deg,rgba(255,190,143,.42),rgba(48,86,199,.2))}.frame-b{width:155px;height:195px;right:135px;top:36px;transform:rotate(-8deg)}.frame-c{width:110px;height:140px;right:4px;top:82px;transform:rotate(16deg);background:rgba(233,92,56,.22)}.frame-dot{position:absolute;width:11px;height:11px;background:#ffbe8f;border-radius:50%;right:25px;top:23px;box-shadow:-195px 187px 0 #a7c6b3}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:16px;margin:22px 0 38px;background:var(--card);overflow:hidden}.stat{padding:17px 22px;display:flex;align-items:baseline;gap:9px;border-right:1px solid var(--line)}.stat:last-child{border:0}.stat strong{font-family:"Noto Serif SC",serif;font-size:26px}.stat span{color:var(--muted);font-size:12px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px}.section-head h2,.page-title{font-family:"Noto Serif SC",serif;font-size:27px;line-height:1.3;margin:0;letter-spacing:-.02em}.section-head p,.page-subtitle{margin:6px 0 0;color:var(--muted);font-size:13px}.text-link{border:0;background:none;color:var(--blue);cursor:pointer;font-size:13px;padding:5px}.intent-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:40px}.intent{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px 16px;text-align:left;cursor:pointer;transition:.2s}.intent:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b9beb4}.intent .emoji{font-size:24px}.intent strong{display:block;margin:9px 0 3px;font-size:14px}.intent span:last-child{font-size:11px;color:var(--muted)}
+    .category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.category-card{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:18px;text-align:left;cursor:pointer;min-height:118px;position:relative;overflow:hidden}.category-card:hover{border-color:var(--accent);box-shadow:0 9px 28px rgba(35,43,34,.06)}.category-number{font-family:"Noto Serif SC",serif;color:#b3b7ae;font-size:12px}.category-card h3{margin:12px 0 3px;font-size:15px}.category-card p{margin:0;color:var(--muted);font-size:11px}.category-card .arrow{position:absolute;right:15px;top:14px;color:var(--accent)}
+    .page-intro{margin-bottom:26px;display:flex;justify-content:space-between;gap:20px;align-items:end}.page-intro .page-subtitle{max-width:700px}.nav-group{display:grid;gap:3px}.nav-link .nav-caret{width:13px;height:13px;margin-left:5px;opacity:.55;transition:transform .2s}.nav-group.expanded .nav-link .nav-caret{transform:rotate(90deg)}.sub-nav{display:none;gap:2px;margin:1px 0 3px;padding-left:37px}.nav-group.expanded .sub-nav{display:grid}.sub-nav .domain-tab{border:0;background:transparent;text-align:left;border-radius:9px;padding:7px 11px;cursor:pointer;font-size:13px;color:var(--muted);display:flex;align-items:center}.sub-nav .domain-tab:hover{background:#e9e8e0}.sub-nav .domain-tab.active{background:var(--accent-soft);color:var(--accent);font-weight:700}.sub-nav .domain-tab .n{margin-left:auto;font-size:11px;opacity:.65}
+    .filter-panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px 17px;margin-bottom:20px}.filter-row{display:flex;align-items:center;gap:10px}.filter-row+.filter-row{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line)}.filter-label{font-size:12px;color:var(--muted);white-space:nowrap;min-width:42px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap}.chip:hover{border-color:#9fa69a}.chip.active{background:var(--green);border-color:var(--green);color:#fff}.chip .n{opacity:.65;margin-left:4px}.sort-select{margin-left:auto;border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:var(--paper);font-size:12px;color:var(--ink)}
+    .result-meta{display:flex;align-items:center;justify-content:space-between;margin:0 2px 13px;color:var(--muted);font-size:12px}.result-meta strong{color:var(--ink)}.clear-btn{border:0;background:none;color:var(--blue);cursor:pointer;font-size:12px}.term-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.term-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px;min-height:190px;display:flex;flex-direction:column;position:relative;transition:.2s;overflow:hidden}.term-card:hover{transform:translateY(-2px);border-color:#b2b8ac;box-shadow:0 12px 30px rgba(35,43,34,.07)}.term-top{display:flex;align-items:center;gap:7px;padding-right:70px}.domain-pill,.cat-pill{font-size:10px;border-radius:99px;padding:2px 8px;background:var(--green-soft);color:var(--green)}.domain-pill.video{background:#e4e7f6;color:var(--blue)}.cat-pill{background:#efeee7;color:var(--muted)}.cat-pill.sub-pill{background:var(--green-soft);color:var(--green)}#subFilterRow .chip{font-size:11px;padding:5px 10px}.fav-btn{position:absolute;right:12px;top:12px;border:0;background:transparent;color:#9ca197;padding:6px;cursor:pointer;border-radius:8px}.fav-btn svg{width:18px;height:18px}.fav-btn.active{color:var(--accent)}.fav-btn.active svg{fill:currentColor}.term-card h3{font-family:"Noto Serif SC",serif;font-size:20px;margin:13px 0 1px;cursor:pointer}.term-en{font-size:12px;color:var(--blue);line-height:1.45;word-break:break-word}.term-def{font-size:13px;color:#555e55;margin:12px 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.add-btn{position:absolute;right:44px;top:12px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:#6e746d;padding:6px;cursor:pointer;display:grid;place-items:center}.add-btn svg{width:18px;height:18px}.add-btn:hover{background:var(--accent-soft);color:var(--accent)}.add-btn.added{background:var(--green-soft);color:var(--green)}.empty{grid-column:1/-1;padding:70px 20px;text-align:center;border:1px dashed #c8ccc2;border-radius:18px;color:var(--muted)}.empty strong{display:block;font-family:"Noto Serif SC",serif;color:var(--ink);font-size:21px;margin-bottom:8px}
+    .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.guide-card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:25px}.guide-card.wide{grid-column:1/-1}.guide-card h2{font-family:"Noto Serif SC",serif;font-size:21px;margin:0 0 12px}.guide-card p,.guide-card li{font-size:13px;color:#586057}.formula{background:var(--ink);color:#f7f3e9;padding:20px;border-radius:13px;font-size:14px;line-height:2;margin:16px 0}.formula span{color:#ffbe8f}.steps{counter-reset:item;list-style:none;padding:0;margin:0;display:grid;gap:14px}.steps li{position:relative;padding-left:38px}.steps li:before{counter-increment:item;content:counter(item);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px}.recipe{border-top:1px solid var(--line);padding:17px 0}.recipe:first-of-type{border-top:0}.recipe-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.recipe h3{font-size:15px;margin:0}.recipe p{margin:6px 0 0}.tip{border-left:3px solid var(--accent);padding:8px 13px;background:#f8eee6;border-radius:0 9px 9px 0;font-size:12px;color:#6c584c;margin-top:15px}
+    .source-list{display:grid;gap:12px}.source-card{display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:15px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.source-index{font-family:"Noto Serif SC",serif;color:#a6aca1;font-size:20px}.source-card h3{font-size:14px;margin:0 0 3px}.source-card p{font-size:12px;color:var(--muted);margin:0}.source-tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;margin-right:5px;color:var(--muted)}.source-link{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:11px;color:var(--blue)}.source-link:hover{background:#edf0fa}.source-note{font-size:12px;color:var(--muted);margin:20px 0;line-height:1.9}
+    dialog{border:0;border-radius:22px;padding:0;width:min(650px,calc(100vw - 32px));max-height:86vh;background:var(--card);color:var(--ink);box-shadow:0 30px 100px rgba(20,30,20,.25)}dialog::backdrop{background:rgba(22,29,23,.52);backdrop-filter:blur(4px)}.dialog-body{padding:30px}.dialog-close{position:absolute;right:15px;top:15px;border:0;background:#efeee7;width:33px;height:33px;border-radius:50%;cursor:pointer;font-size:18px}.dialog-kicker{display:flex;gap:7px;padding-right:40px}.dialog-title{font-family:"Noto Serif SC",serif;font-size:34px;margin:17px 0 2px;line-height:1.25}.dialog-en{color:var(--blue);font-size:15px;line-height:1.5;margin:0}.dialog-section{margin-top:23px}.dialog-section h4{font-size:11px;letter-spacing:.12em;color:var(--muted);margin:0 0 7px}.dialog-section p{font-size:14px;margin:0}.example-box{background:#f1f0e9;border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.8}.dialog-actions{display:flex;gap:10px;margin-top:25px;flex-wrap:wrap}.dialog-source{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:12px;margin-top:20px}
+    .builder-launcher{position:fixed;left:25px;bottom:24px;z-index:35;border:0;background:var(--accent);color:#fff;border-radius:50%;width:44px;height:44px;padding:0;box-shadow:0 8px 20px rgba(187,68,35,.3);cursor:pointer;display:grid;place-items:center}.builder-launcher:hover{background:#d94c29}.builder-launcher svg{width:20px;height:20px}.builder-count{position:absolute;right:-4px;top:-4px;background:#fff;color:var(--accent);border:1px solid var(--accent-soft);border-radius:99px;min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;font-size:10px;font-weight:700}.builder-drawer{position:fixed;right:0;top:0;height:100vh;width:min(480px,100vw);background:var(--card);z-index:60;box-shadow:-20px 0 60px rgba(30,35,30,.16);transform:translateX(105%);transition:transform .28s ease;display:flex;flex-direction:column}.builder-drawer.open{transform:none}.builder-overlay{position:fixed;inset:0;background:rgba(24,31,25,.38);z-index:55;display:none}.builder-overlay.open{display:block}.builder-head{padding:21px 23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.builder-head h2{font-family:"Noto Serif SC",serif;font-size:21px;margin:0}.builder-body{padding:20px 23px;overflow:auto;flex:1}.builder-label{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;margin:17px 0 8px}.builder-label:first-child{margin-top:0}.builder-label small{font-weight:400;color:var(--muted)}.subject-input,.negative-input,.prompt-output{width:100%;border:1px solid var(--line);border-radius:12px;background:#f7f5ef;color:var(--ink);padding:12px 13px;resize:vertical}.subject-input{min-height:72px}.negative-input{min-height:56px}.prompt-output{min-height:180px;line-height:1.8;font-size:13px;background:#f0f2ec}.selected-terms{display:flex;gap:7px;flex-wrap:wrap;min-height:38px}.selected-term{display:inline-flex;align-items:center;gap:5px;background:var(--green-soft);color:var(--green);border-radius:99px;padding:5px 9px;font-size:11px}.selected-term button{border:0;background:none;color:inherit;cursor:pointer;padding:0}.builder-placeholder{color:var(--muted);font-size:12px}.language-tabs{display:flex;gap:6px}.language-btn{border:1px solid var(--line);background:transparent;border-radius:8px;font-size:11px;padding:5px 9px;cursor:pointer}.language-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}.builder-foot{padding:16px 23px;border-top:1px solid var(--line);display:flex;gap:9px}.builder-foot .btn{flex:1}.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:10px 17px;font-size:12px;opacity:0;pointer-events:none;transition:.25s;z-index:100;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:1180px){.term-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.category-grid{grid-template-columns:repeat(3,1fr)}.intent-grid{grid-template-columns:repeat(3,1fr)}.hero{grid-template-columns:1fr .55fr}.frame-b{right:70px}.frame-c{display:none}}
+    @media(max-width:900px){.layout{grid-template-columns:1fr;padding:0 20px 80px}.sidebar{display:none}.menu-btn{display:inline-flex}.topbar-inner{padding:0 20px}.top-search{max-width:none}.hero{padding:40px 34px;grid-template-columns:1fr}.hero-art{display:none}.source-card{grid-template-columns:38px 1fr auto}.mobile-menu-open .sidebar{display:block;position:fixed;z-index:50;left:0;top:72px;bottom:0;width:250px;height:auto;background:var(--paper);padding:20px;box-shadow:15px 0 40px rgba(30,35,30,.15)}}
+    @media(max-width:640px){.topbar-inner{min-height:64px;padding:0 14px;gap:8px}.brand small{display:none}.brand-name{font-size:16px}.brand-mark{width:32px;height:32px}.top-search input{height:40px;padding-right:38px}.top-search kbd{display:none}.top-actions{gap:0}.icon-btn{padding:8px}.layout{padding:0 14px 80px}.view{padding-top:22px}.hero{padding:31px 24px;border-radius:21px;min-height:0}.hero h1{font-size:36px}.hero-copy>p{font-size:14px}.stats{margin:15px 0 29px}.stat{padding:13px 10px;display:block;text-align:center}.stat strong{display:block;font-size:21px}.stat span{font-size:10px}.intent-grid{grid-template-columns:repeat(2,1fr);gap:9px}.intent{padding:13px}.category-grid{grid-template-columns:repeat(2,1fr);gap:9px}.category-card{padding:14px;min-height:110px}.page-intro{display:block}.filter-panel{padding:13px}.filter-row{align-items:flex-start}.filter-label{padding-top:6px}.sort-select{max-width:105px}.term-grid{grid-template-columns:1fr}.term-card{min-height:190px}.guide-grid{grid-template-columns:1fr}.guide-card.wide{grid-column:auto}.source-card{grid-template-columns:32px 1fr;padding:14px}.source-link{grid-column:2;justify-self:start}.section-head h2,.page-title{font-size:24px}.dialog-body{padding:25px 21px}.dialog-title{font-size:28px}.builder-launcher{left:15px;bottom:16px}.hero-buttons .btn{flex:1}.recipe-head{align-items:flex-start}.mobile-menu-open .sidebar{top:64px}.source-note{font-size:11px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22zm16 0A2.5 2.5 0 0 0 17.5 2H13v18h4.5A2.5 2.5 0 0 1 20 22z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2M17 3h4v4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-source" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.2 1.2M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.7 6.3L20 10l-6.3 1.7L12 18l-1.7-6.3L4 10l6.3-1.7zM19 17l.7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="menu-btn" id="menuBtn" aria-label="打开菜单"><svg><use href="#i-menu"/></svg></button>
+      <a class="brand" href="#home" aria-label="画面词典首页">
+        <span class="brand-mark"><svg><use href="#i-spark"/></svg></span>
+        <span><span class="brand-name">画面词典</span><small>FRAME LEXICON</small></span>
+      </a>
+      <div class="top-search">
+        <svg><use href="#i-search"/></svg>
+        <input id="globalSearch" type="search" placeholder="试试「梦幻」「环绕」「水彩」或 dolly…" aria-label="搜索词汇">
+        <kbd>/</kbd>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-label"><span>开始探索</span></div>
+      <nav class="side-nav">
+        <button class="nav-link active" data-route="home"><svg><use href="#i-home"/></svg><span>首页</span></button>
+        <div class="nav-group" id="libraryGroup">
+          <button class="nav-link" id="libraryToggle" data-route="library"><svg><use href="#i-book"/></svg><span>词汇库</span><span class="count" id="sideCount">0</span><svg class="nav-caret"><use href="#i-arrow"/></svg></button>
+          <div class="sub-nav">
+            <button class="domain-tab active" data-domain="全部"><span>全部</span><span class="n" id="subCountAll">0</span></button>
+            <button class="domain-tab" data-domain="绘画"><span>绘画</span><span class="n" id="subCountPaint">0</span></button>
+            <button class="domain-tab" data-domain="视频"><span>视频</span><span class="n" id="subCountVideo">0</span></button>
+          </div>
+        </div>
+        <button class="nav-link" data-route="favorites"><svg><use href="#i-star"/></svg><span>我的收藏</span><span class="count" id="favCount">0</span></button>
+      </nav>
+      <div class="side-label"><span>学习与支持</span></div>
+      <nav class="side-nav">
+        <button class="nav-link" data-route="guide"><svg><use href="#i-guide"/></svg><span>小白使用指南</span></button>
+      </nav>
+      <div class="side-note"><strong>不是背词，是找到感觉。</strong><p>先看大白话解释，再把喜欢的词放进提示词工坊。</p></div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">给每一个脑海里有画面的人</span>
+            <h1>把说不清的感觉，<br>变成<em>看得见的画面</em>。</h1>
+            <p>绘画与视频提示词新手词典。不用懂艺术史和摄影棚黑话，搜一个感觉，就能找到描述它的词。</p>
+            <div class="hero-buttons">
+              <button class="btn btn-light" data-route="library"><span>开始查词</span><svg><use href="#i-arrow"/></svg></button>
+              <button class="btn btn-ghost-light" id="randomBtn"><svg><use href="#i-spark"/></svg><span>给我一点灵感</span></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="frame frame-a"><span>光线 · 氛围</span></div><div class="frame frame-b"><span>主体 · 场景</span></div><div class="frame frame-c"><span>运镜</span></div><i class="frame-dot"></i></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="termStat">0</strong><span>条可用词汇</span></div>
+          <div class="stat"><strong id="catStat">0</strong><span>个画面维度</span></div>
+          <div class="stat"><strong id="sourceStat">0</strong><span>份整理来源</span></div>
+        </div>
+        <div class="section-head"><div><h2>我现在想要一种…</h2><p>从感觉出发，比从术语出发更容易。</p></div></div>
+        <div class="intent-grid">
+          <button class="intent" data-intent="梦幻"><span class="emoji">☁️</span><strong>梦幻一点</strong><span>空灵 / 柔光 / 梦境</span></button>
+          <button class="intent" data-intent="史诗"><span class="emoji">⛰️</span><strong>宏大震撼</strong><span>史诗 / 远景 / 环绕</span></button>
+          <button class="intent" data-intent="治愈"><span class="emoji">🌿</span><strong>温柔治愈</strong><span>宁静 / 暖色 / 日常</span></button>
+          <button class="intent" data-intent="悬疑"><span class="emoji">🌘</span><strong>神秘悬疑</strong><span>低调光 / 推镜 / 剪影</span></button>
+          <button class="intent" data-intent="真实"><span class="emoji">📷</span><strong>真实自然</strong><span>纪实 / 自然光 / 手持</span></button>
+        </div>
+        <div class="section-head"><div><h2>从一个画面维度开始</h2><p>像拼积木一样，一层一层把想象说清楚。</p></div><button class="text-link" data-route="library">查看全部 →</button></div>
+        <div class="category-grid" id="homeCategories"></div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-intro"><div><h1 class="page-title">词汇库</h1><p class="page-subtitle">中文、英文、感觉都能搜。点开词条看解释，按「＋」加入自己的提示词。</p></div></div>
+        <div class="filter-panel">
+          <div class="filter-row"><span class="filter-label">分类</span><div class="chips" id="categoryChips"></div></div>
+          <div class="filter-row" id="subFilterRow" hidden><span class="filter-label">细分</span><div class="chips" id="subcategoryChips"></div></div>
+          <div class="filter-row"><span class="filter-label">筛选</span><div class="chips"><button class="chip" id="beginnerChip">新手常用</button><button class="chip" id="favoriteChip">已收藏</button></div><select class="sort-select" id="sortSelect" aria-label="排序"><option value="default">默认排序</option><option value="zh">按中文名称</option><option value="en">按英文名称</option></select></div>
+        </div>
+        <div class="result-meta"><span id="resultCount">找到 <strong>0</strong> 条词汇</span><button class="clear-btn" id="clearFilters">清空筛选</button></div>
+        <div class="term-grid" id="termGrid"></div>
+      </section>
+
+      <section class="view" id="view-favorites">
+        <div class="page-intro"><div><h1 class="page-title">我的收藏</h1><p class="page-subtitle">把打动你的词留下来，慢慢形成自己的视觉语言。收藏只保存在当前浏览器。</p></div><button class="btn btn-outline btn-small" data-route="library"><svg><use href="#i-plus"/></svg><span>继续找词</span></button></div>
+        <div class="term-grid" id="favoriteGrid"></div>
+      </section>
+
+      <section class="view" id="view-guide">
+        <div class="page-intro"><div><h1 class="page-title">不会写提示词？先学会「拼画面」</h1><p class="page-subtitle">不用一次写完，也不必堆砌所有词。先选一个主体，再补 3～5 个最重要的画面信息。</p></div><button class="btn btn-primary btn-small" data-open-builder><svg><use href="#i-plus"/></svg><span>打开工坊</span></button></div>
+        <div class="guide-grid">
+          <article class="guide-card"><h2>绘画：从一张静止画面开始</h2><p>先保证「谁、在哪里、什么样子」说清楚，再添加风格与品质词。</p><div class="formula">主体 + 动作 + 场景 + <span>构图 / 景别</span> + 光线 + 色彩 + 媒介 / 风格 + 氛围</div><ol class="steps"><li>先写主体：一位穿红色斗篷的女孩。</li><li>补充场景：站在雨后的森林咖啡馆窗边。</li><li>选择光线与氛围：柔和侧光，安静治愈。</li><li>最后选媒介：水彩与彩色铅笔混合插画。</li></ol><div class="tip">小提醒：高品质、杰作、8K 不能代替具体描述。先把画面内容说清楚。</div></article>
+          <article class="guide-card"><h2>视频：先想清楚镜头怎么动</h2><p>一个短镜头只做 1～2 个运镜，写清楚起点、终点与速度。</p><div class="formula">运镜 + <span>起始景别 → 结束景别</span> + 主体动作 + 环境变化 + 速度 + 光线 + 情绪</div><ol class="steps"><li>选择运镜：缓慢推镜头。</li><li>写路径：从全景推进至面部特写。</li><li>写动作：女孩回头，表情从平静变为惊讶。</li><li>给情绪：悬疑、紧张，冷色调。</li></ol><div class="tip">小提醒：复杂故事拆成多个镜头分别生成，再在剪辑软件里衔接。</div></article>
+          <article class="guide-card wide"><h2>三套可以直接试试的组合</h2><p>点击「放进工坊」会自动填入词汇，你只需要修改主体。</p><div id="recipes"></div></article>
+          <article class="guide-card wide"><h2>分镜不是堆术语，而是安排观众先看什么</h2><ol class="steps"><li><strong>建立镜头：</strong>用远景或全景告诉观众「谁在哪里」。它是故事的地图。</li><li><strong>发展镜头：</strong>用中景、跟随或摇镜呈现动作与人物关系。</li><li><strong>强调镜头：</strong>用近景、特写、推镜或移焦突出关键表情和物件。</li><li><strong>收束镜头：</strong>用拉远、渐隐或回到全景，留下结果与情绪。</li></ol><div class="tip">对话戏常用「双人建立关系 → A 说话 → B 反应 → 正反打」。不一定谁说话就拍谁，反应镜头往往更有戏。</div></article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="termDialog"><div class="dialog-body" id="dialogBody"></div></dialog>
+
+  <button class="builder-launcher" data-open-builder title="提示词工坊" aria-label="打开提示词工坊"><svg><use href="#i-spark"/></svg><span class="builder-count" id="builderCount">0</span></button>
+  <div class="builder-overlay" id="builderOverlay"></div>
+  <aside class="builder-drawer" id="builderDrawer" aria-label="提示词工坊">
+    <div class="builder-head"><h2>提示词工坊</h2><button class="icon-btn" id="closeBuilder" aria-label="关闭">✕</button></div>
+    <div class="builder-body">
+      <div class="builder-label"><span>1. 你想画 / 拍什么？</span><small>用自己的话说</small></div>
+      <textarea class="subject-input" id="subjectInput" placeholder="例如：一位穿红色斗篷的女孩，站在雨后的森林咖啡馆窗边"></textarea>
+      <div class="builder-label"><span>2. 选中的词汇</span><button class="clear-btn" id="clearBuilder">清空</button></div>
+      <div class="selected-terms" id="selectedTerms"></div>
+      <div class="builder-label"><span>3. 输出语言</span></div>
+      <div class="language-tabs" id="languageTabs"><button class="language-btn" data-lang="zh">中文</button><button class="language-btn active" data-lang="en">英文</button><button class="language-btn" data-lang="both">中英双语</button></div>
+      <div class="builder-label"><span>4. 不想要什么？</span><small>可选</small></div>
+      <textarea class="negative-input" id="negativeInput" placeholder="例如：文字、水印、塑料质感、过度饱和"></textarea>
+      <div class="builder-label"><span>组合结果</span><small>可复制后再按模型习惯微调</small></div>
+      <textarea class="prompt-output" id="promptOutput" readonly placeholder="选择词汇后，这里会自动组合提示词"></textarea>
+    </div>
+    <div class="builder-foot"><button class="btn btn-outline" id="builderExample">换个示例</button><button class="btn btn-primary" id="copyPrompt"><svg><use href="#i-copy"/></svg><span>复制提示词</span></button></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // ===== 来源：原始资料链接 =====
+    const SOURCES = [
+      {id:'mj',type:'waytoAGI',title:'AI绘画关键词指南（MJ / SD / 设计）',desc:'提示词结构、风格、光线、构图与媒介等基础词汇。',url:'https://waytoagi.feishu.cn/wiki/RdOywCDgbi7bg3kFcL2cSJkTnsb'},
+      {id:'curated',type:'waytoAGI',title:'AI绘画关键词词库精选',desc:'艺术风格、摄影、构图、材质、工艺与艺术家参考词。',url:'https://waytoagi.feishu.cn/wiki/PShsw6D0AisUVQkCwcmcTA4fnTL'},
+      {id:'album',type:'waytoAGI',title:'绘画关键词画册',desc:'景泰蓝、蒸汽波、双重曝光、孟菲斯等 19 条带释义的词汇。',url:'https://waytoagi.feishu.cn/base/W7CFbWw1faJtVZs4HDxcaM0lnlf'},
+      {id:'camera',type:'waytoAGI',title:'镜头提示词',desc:'景别、运动模式、角度、焦点、速度、转场与内容呈现。',url:'https://waytoagi.feishu.cn/wiki/HV41wDvkKiWpvjkpGiHcdHX4ngf'},
+      {id:'shots',type:'waytoAGI',title:'AI视频入门基础——景别、正反打',desc:'景别的画面范围、叙事作用与对话戏分镜思路。',url:'https://waytoagi.feishu.cn/wiki/B8VCwvmT3iMdf4kK8T9cSxD6nHh'},
+      {id:'move1',type:'waytoAGI',title:'AI视频入门基础——运镜（一）',desc:'固定、推、拉、摇、跟、环绕、升降、滑动变焦与一镜到底。',url:'https://waytoagi.feishu.cn/wiki/GeFuwtZTEi2R01k4pMccTZvknLe'},
+      {id:'move2',type:'waytoAGI',title:'AI视频入门基础——运镜（二）＋转场',desc:'遮挡、穿越、匹配、变速、闪光转场及组合方式。',url:'https://waytoagi.feishu.cn/wiki/NBQUwfPzQimPITkqf3jc7T9Bnke'},
+      {id:'tests',type:'waytoAGI',title:'AI视频运动镜头词测试',desc:'76 条实测记录，包含运动镜头词、中文提示与效果说明。',url:'https://waytoagi.feishu.cn/wiki/J60wwXWPiiWRnSkChrAcFMPNnkh'},
+      {id:'styles13',type:'waytoAGI',title:'AI 视频的 13 种顶级画风',desc:'水粉、布偶、黏土、自然主义、奇幻、剪纸与赛璐璐等风格。',url:'https://waytoagi.feishu.cn/wiki/Jp8Gwc2jkiMMOEkBJDSc7hpvnyc'},
+      {id:'poju100',type:'AI破局',title:'100 组电影级分镜运镜提示词',desc:'单场景镜头、复合运镜、场景化模板与结构化分镜。',url:'https://scwz.com/topic/14425824188184582'},
+      {id:'poju12',type:'AI破局',title:'12 个大师级运镜提示词 Skill',desc:'基础运镜、复合运镜与动作设计词的结构化表达。',url:'https://scwz.com/topic/14425551584858842'},
+      {id:'poju30',type:'AI破局',title:'30 秒电影级视频的 AI 提示词公式',desc:'运镜、景别、光线、氛围、音效的时段化描述与新手公式。',url:'https://scwz.com/topic/82258285841244422'},
+      {id:'expand',type:'原创扩写',title:'二级细分扩写词汇（2026-12）',desc:'按「一级分类→二级细分」结构补充的通用提示词词汇，术语为行业公共词汇，释义原创撰写。',url:'分级扩写清单.md'},
+      {id:'expand2',type:'原创扩写',title:'分类扩写词汇（2026-12）',desc:'新增年代、时代、地形、地貌、天气、季节、情感、氛围、光影、色调等独立分类，术语为行业公共词汇，释义原创撰写。',url:'分类扩写清单.md'}
+    ];
+    const TERMS=[];
+    const BEGINNER=new Set(['水彩','油画','赛博朋克','水墨画','黏土定格动画','剪纸拼贴','自然光','柔和侧光','逆光','黄金时刻','梦幻','宁静','神秘','史诗感','居中构图','三分法构图','对角线构图','留白','大远景','全景','中景','近景','特写','平视视角','俯视视角','仰视视角','浅景深','固定镜头','推镜头','拉镜头','水平摇镜','垂直摇镜','跟随镜头','环绕镜头','手持镜头','升降镜头','滑动变焦','一镜到底','快速甩镜','慢动作','快动作','延时摄影','移焦','定格画面','人物遮挡转场','物体遮挡转场','形状匹配转场','动作匹配转场','闪白转场','闪黑转场','淡入淡出','叠化','跳切','正反打','建立镜头','反应镜头','揭示镜头','一镜一场','视线匹配','动作接续','平行剪辑','交叉剪辑','蒙太奇','首尾呼应','暴雨倾盆','晨雾','沙丘海','青橙色调','治愈慢节奏']);
+    const CAT_INFO={
+      '绘画':{'主体':'画的是谁或什么','场景':'故事发生在哪里','角色':'长什么样：发型、五官、服装','动作':'在做什么：表情、手势、姿态','画风':'整体看起来像什么风格','流派':'属于哪个艺术流派','媒介':'用什么材料画出来','工艺':'用什么手艺做出来','色彩':'画面用什么颜色','配色':'颜色之间怎么搭配','光线':'光从哪里来、什么质感','明暗':'亮暗关系、对比强弱','氛围':'画面弥漫什么气息','情绪':'让人心里泛起什么感受','构图':'元素按什么法则摆放','布局':'疏密、留白、层次怎么排','景别':'看多远、取多大范围','视角':'从哪个角度看','材质':'表面是什么质感','细节':'靠近看有什么痕迹','年代':'属于哪个具体年代','时代':'属于哪个历史时期','地形':'大地是什么形状','地貌':'被什么力量雕成什么样','天气':'什么天气现象','季节':'什么时令意象'},
+      '视频':{'视频景别':'这一镜拍多大范围','镜头角度':'机位、观看关系','基础运镜':'最常用的镜头运动','进阶运镜':'更有表现力的镜头运动','焦点':'清晰、模糊怎么控制','镜头':'焦段、画幅、光学效果','速度':'动作快慢、变速','时间':'延时、长曝、时间特效','转场':'镜头之间怎样过渡','剪辑':'镜头怎样组接叙事','分镜结构':'怎样安排叙事顺序','视频风格':'整段片子的视觉气质','声音':'听见什么声音','节奏':'声画节奏怎样咬合','情感':'想让观众心里泛起什么','氛围':'整段片子笼罩什么气氛','光影':'光怎么打、什么影调','色调':'画面调成什么颜色'}
+    };
+    function add(domain,cat,sub,src,rows){rows.forEach(r=>TERMS.push({id:(domain==='绘画'?'p':'v')+String(TERMS.filter(t=>t.domain===domain).length+1).padStart(3,'0'),domain,cat,sub,src,zh:r[0],en:r[1],def:r[2],use:r[3]||'',example:r[4]||'',beginner:BEGINNER.has(r[0])}));}
+
+    // ===== 绘画词汇：一级分类 → 二级细分（旧词保持原顺序，ID 不变） =====
+    add('绘画','主体与场景','人物与类人主体','mj',[
+      ["人物肖像", "portrait of a person", "以人物面部、神情和个性为画面主角。"],
+      ["全身人物", "full-body character", "完整展示人物从头到脚，适合服装与动作设计。"],
+      ["群像", "group portrait", "多个人物同时出现，重点安排站位、互动与视觉节奏。"],
+      ["情侣", "a couple", "两个人物的亲密关系与互动，适合浪漫或叙事画面。"],
+      ["亲子家庭", "a family with children", "家庭成员共同出现，强调陪伴、年龄差与日常互动。"],
+      ["舞者", "a dancer", "用身体线条、动作与服装表现节奏感。"],
+      ["探险家", "an explorer", "携带装备的旅行者，适合丛林、遗迹与未知世界。"],
+      ["武士", "a warrior", "具有东方武士气场的角色，可搭配铠甲、刀剑与战场景象。"],
+      ["魔法师", "a sorcerer", "拥有超自然能力的角色，可搭配法杖、符文与奇幻光线。"],
+      ["机器人", "a robot", "机械结构主体，可继续描述金属、关节、发光部件与年代感。"],
+      ["赛博格", "a cyborg", "人体与机械融合的角色，兼顾生物组织和科技结构。"]
+    ]);
+    add('绘画','主体与场景','幻想生物','mj',[
+      ["精灵", "an elf", "带有自然与幻想气质的类人生物，常与森林、长耳和轻盈服饰搭配。"],
+      ["巨龙", "a giant dragon", "体型巨大的幻想生物，适合史诗、灾难或守护主题。"],
+      ["凤凰", "a phoenix", "与火焰、羽翼和重生相关的神鸟。"],
+      ["独角兽", "a unicorn", "额生独角的幻想马，常用于纯净、童话与梦境。"],
+      ["拟人化动物", "anthropomorphic animal", "动物拥有人的表情、姿势或服装，但保留动物特征。"],
+      ["幻想生物", "an original fantasy creature", "不局限于既有物种，可自由组合羽毛、植物、晶体等结构。"]
+    ]);
+    add('绘画','主体与场景','动物主体','mj',[
+      ["猫咪", "a cat", "常见治愈与日常主体，可补充毛色、姿势、表情与光线。"],
+      ["赤狐", "a red fox", "具有橘红毛发与灵敏气质的野生动物。"],
+      ["白鹿", "a white deer", "明亮、纯净的视觉主体，适合森林、月光与神秘氛围。"],
+      ["海洋生物", "marine creatures", "鱼、鲸、珊瑚等海中生命，可搭配透光与蓝色空间。"],
+      ["昆虫微距", "macro view of an insect", "近距离观察昆虫，突出复眼、翅膀和细小纹理。"]
+    ]);
+    add('绘画','主体与场景','关键物件','mj',[
+      ["英雄物品", "a hero prop", "把关键物件当作画面主角，例如旧钥匙、信物或机械表。"]
+    ]);
+    add('绘画','主体与场景','建筑与室内空间','mj',[
+      ["古老建筑", "an ancient building", "具有历史痕迹的建筑主体，可继续写材料、结构和风化细节。"]
+    ]);
+    add('绘画','主体与场景','城市与街景','mj',[
+      ["未来城市", "a futuristic city", "以未来建筑、交通和科技设施组成的城市景观。"],
+      ["雨夜街道", "a rainy street at night", "湿润路面、灯光反射和雨丝共同构成夜间街景。"]
+    ]);
+    add('绘画','主体与场景','自然风景','mj',[
+      ["海岸草甸", "a coastal meadow", "海边草地与崖壁景观，适合自然日光和巨大尺度对比。"],
+      ["月光森林", "a moonlit forest", "月光照亮的森林，适合蓝银色、薄雾与神秘气氛。"],
+      ["荧光森林", "a bioluminescent forest", "植物或生物自身发光的森林，注意控制光点数量与颜色。"],
+      ["云雾山谷", "a misty mountain valley", "云雾在山峰与谷地之间流动，强调空间纵深。"],
+      ["沙漠绿洲", "a desert oasis", "沙海中的水源与植被，形成荒凉和生命的对比。"],
+      ["花海", "a field of blooming flowers", "大面积花朵铺满场景，可指定花种、颜色和疏密。"],
+      ["溪流瀑布", "a stream and waterfall", "流动水体与岩石植被，适合表现清凉、纵深和声音感。"]
+    ]);
+    add('绘画','主体与场景','城市与街景','mj',[
+      ["老城巷子", "an old-town alley", "狭窄、有生活痕迹的街巷，可用门窗、招牌和路面讲故事。"]
+    ]);
+    add('绘画','主体与场景','建筑与室内空间','mj',[
+      ["东方庭院", "an East Asian courtyard", "具有东方建筑、院落和自然借景的空间。"],
+      ["古堡长廊", "an ancient castle corridor", "有重复门窗、石柱或火把的长廊，天然具有引导线。"],
+      ["窗边咖啡馆", "a café by the window", "咖啡、木桌与窗外景色共同组成日常室内场景。"],
+      ["复古书房", "a vintage study", "书架、台灯、手稿与旧家具构成怀旧阅读空间。"],
+      ["屋顶花园", "a rooftop garden", "建筑顶部的植物空间，可结合城市天际线。"]
+    ]);
+    add('绘画','主体与场景','自然风景','mj',[
+      ["海底世界", "an underwater world", "以海水、透光、珊瑚和海底生物组成的环境。"]
+    ]);
+    add('绘画','主体与场景','幻想与概念空间','mj',[
+      ["外太空", "outer space", "星球、星云与失重环境，适合宏大尺度和未知感。"],
+      ["漂浮岛屿", "floating islands", "悬在空中的岛屿，可搭配瀑布、云层与奇幻生态。"],
+      ["废墟", "ruins", "破损建筑或文明遗迹，强调时间、侵蚀与寂静。"],
+      ["微缩世界", "a miniature world", "把日常场景做成小比例模型，突出手工布景与尺度错觉。"],
+      ["梦境空间", "a dreamlike space", "不必遵守现实逻辑的空间，可组合漂浮、重复与变形元素。"]
+    ]);
+    add('绘画','角色','发型与发色','styles13',[
+      ["凌乱短发", "messy short hair", "带自然散乱感的发型，让人物更松弛、生活化。"],
+      ["蓬松卷发", "voluminous curly hair", "发量丰盈、轮廓柔软，适合复古或梦幻人物。"],
+      ["银色长发", "long silver hair", "冷亮的发色，常用于幻想、未来或神秘角色。"]
+    ]);
+    add('绘画','角色','头饰与配件','styles13',[
+      ["宽檐斗笠", "a wide-brimmed bamboo hat", "东方旅人和侠客常用的标志性头饰。"]
+    ]);
+    add('绘画','角色','服装与廓形','styles13',[
+      ["连帽斗篷", "a hooded cloak", "能形成明显外轮廓，也能增加隐藏与神秘感。"],
+      ["宽松大廓形服装", "oversized silhouette clothing", "服装体积明显大于身体，强调形状与比例反差。"],
+      ["飘逸长裙", "a flowing gown", "裙摆有流动感，适合风、舞蹈与优雅动作。"],
+      ["未来机甲", "futuristic mechanical armor", "具有机械关节、装甲板和科技结构的服装。"]
+    ]);
+    add('绘画','角色','纹样与面料','styles13',[
+      ["菱格纹样", "harlequin diamond patterns", "重复菱形图案，适合复古舞台与民间人物造型。"],
+      ["植物刺绣", "botanical embroidery", "把花草枝叶用刺绣纹样融入服装。"],
+      ["半透明薄纱", "translucent tulle", "轻薄透光的层叠织物，能增加柔和层次。"]
+    ]);
+    add('绘画','角色','身体比例与体型','styles13',[
+      ["夸张头身比", "exaggerated head-to-body ratio", "有意改变头部和身体比例，形成风格化角色。"],
+      ["Q版比例", "chibi proportions", "头较大、身体短小的可爱角色比例。"],
+      ["修长比例", "elongated elegant proportions", "颈部、四肢或身体更修长，形成优雅非写实造型。"]
+    ]);
+    add('绘画','动作','腿部与移动','styles13',[
+      ["缓慢行走", "walking slowly", "动作轻缓，适合观察环境或营造沉思感。"]
+    ]);
+    add('绘画','动作','头部与视线','styles13',[
+      ["回头凝视", "looking back over the shoulder", "身体向前、视线回望，容易产生故事悬念。"]
+    ]);
+    add('绘画','动作','手部动作','styles13',[
+      ["伸手触碰", "reaching out to touch", "用手建立人物与物件、生物之间的距离和联系。"]
+    ]);
+    add('绘画','动作','全身姿态','styles13',[
+      ["旋转起舞", "twirling and dancing", "身体旋转带动衣摆，强调节奏和动态线条。"]
+    ]);
+    add('绘画','动作','脸部表情','styles13',[
+      ["自然微笑", "a gentle natural smile", "克制、不夸张的笑意，适合亲切和治愈画面。"],
+      ["惊讶失神", "a stunned expression", "眼神和面部肌肉表现突然受到冲击的瞬间。"],
+      ["安静沉思", "a contemplative expression", "视线与动作收拢，表现思考和内心活动。"],
+      ["强忍泪水", "holding back tears", "眼眶含泪但情绪克制，比单纯哭泣更有层次。"],
+      ["坚定目光", "a determined gaze", "眼神明确、面部稳定，表现决心与力量。"]
+    ]);
+    add('绘画','动作','全身姿态','styles13',[
+      ["慵懒倚靠", "leaning back lazily", "身体重量交给支撑物，表现放松或疲惫。"]
+    ]);
+    add('绘画','动作','腿部与移动','styles13',[
+      ["腾空跃起", "leaping into the air", "身体离地，强调动作顶点、衣摆和方向感。"]
+    ]);
+    add('绘画','画风与流派','经典美术流派','curated',[
+      ["写实主义", "realism", "尽量忠实地描绘现实外观、比例和材质。"],
+      ["超现实主义", "surrealism", "把现实元素以不合逻辑却像梦境的方式组合。"],
+      ["印象派", "Impressionist painting", "重视光影、色彩和瞬间印象，笔触较自由可见。"],
+      ["表现主义", "Expressionism", "用变形、强烈色彩和笔触表达内心，而非复制现实。"],
+      ["立体主义", "Cubism", "把主体拆成多个几何面，并从不同角度同时呈现。"],
+      ["未来主义", "Futurism", "强调速度、机械、动态与工业时代的能量。"],
+      ["构成主义", "Constructivism", "用几何结构、工业感与有组织的空间关系构成画面。"],
+      ["极简主义", "minimalism", "减少元素与颜色，让少量形状和留白承担表达。"],
+      ["极繁主义", "maximalism", "大量细节、纹样、物件和层次共同形成丰盛画面。"],
+      ["波普艺术", "Pop Art", "借用大众文化与商业图像，常用鲜明色彩和印刷感。"],
+      ["新艺术运动", "Art Nouveau", "以流动曲线、植物纹样和装饰性人物造型为特色。"],
+      ["装饰艺术", "Art Deco", "强调对称、放射线、几何纹样和精致现代感。"],
+      ["巴洛克", "Baroque", "强调戏剧性光影、动态构图和浓烈情绪。"],
+      ["洛可可", "Rococo", "轻盈、优雅、装饰繁丽，常见柔和浅色与曲线。"],
+      ["哥特式", "Gothic style", "尖拱、垂直线条、暗色宗教感与神秘庄严氛围。"],
+      ["包豪斯", "Bauhaus style", "功能主义与基础几何形结合，重视清晰的视觉秩序。"],
+      ["孟菲斯风格", "Memphis style", "大胆几何、鲜艳撞色和 playful 的反传统设计感。"]
+    ]);
+    add('绘画','画风与流派','复古未来与朋克','curated',[
+      ["蒸汽波", "Vaporwave", "复古数字图像、粉紫渐变、古典雕塑与网络文化混合。"],
+      ["合成波", "Synthwave", "以复古未来主义、霓虹网格和夕阳紫橙色调为特色。"],
+      ["赛博朋克", "cyberpunk", "高科技与底层生活并置，常见霓虹、雨夜和密集城市。"],
+      ["柴油朋克", "dieselpunk", "以早期工业、柴油机、军用机械和复古未来感为核心。"]
+    ]);
+    add('绘画','画风与流派','题材与世界观风格','curated',[
+      ["田园风", "pastoral style", "乡村、自然和朴素生活组成温暖悠闲的画面。"],
+      ["黑暗奇幻", "dark fantasy", "魔法与怪物存在，但整体更危险、阴郁和压抑。"],
+      ["克苏鲁风", "Lovecraftian cosmic horror", "以未知、巨大、不可理解的宇宙存在制造压迫与恐惧。"],
+      ["武侠风", "wuxia style", "东方侠客、山水、轻功与江湖叙事形成的风格。"]
+    ]);
+    add('绘画','画风与流派','东方传统绘画','curated',[
+      ["水墨画", "Chinese ink wash painting", "以墨色浓淡、笔触和留白表现形象与意境。"],
+      ["浮世绘", "ukiyo-e style", "平面色块、明确轮廓与具有装饰性的东方版画语言。"]
+    ]);
+    add('绘画','画风与流派','手绘插画与动画','curated',[
+      ["先锋图形艺术", "avant-garde graphic art", "用大胆剪影、极端比例和强烈平面构成制造冲击。"],
+      ["梦幻植物插画", "dreamlike botanical illustration", "把人物、动物与巨大花草交叠，形成装饰性童话画面。"],
+      ["现代艺术水粉", "modern editorial gouache illustration", "水粉色块、手绘边缘、留白与个性人物造型结合。"],
+      ["复古赛璐璐动画", "retro hand-drawn cel animation", "手绘勾线、有限色板、平涂色块和简洁阴影。"],
+      ["羊毛毡定格动画", "needle-felted stop-motion animation", "以羊毛纤维、手工布偶和微缩布景呈现定格动画感。"],
+      ["黏土定格动画", "handcrafted clay stop-motion animation", "保留手捏痕迹、哑光黏土和微缩实景的手工动画。"],
+      ["剪纸拼贴动画", "hand-cut paper collage animation", "用真实彩纸、撕边、折痕和纸片层次组成画面。"],
+      ["欧洲民间绘画", "European folk-art painting", "几何化人物、装饰纹样、哑光笔触与寓言气质。"],
+      ["东方清透三维", "Eastern-inspired translucent 3D animation", "修长人物、哑光皮肤、柔和漫射光与东方服装廓形。"],
+      ["Q版动漫", "chibi anime style", "短小可爱的比例、夸张表情和轻松明快的动漫语言。"]
+    ]);
+    add('绘画','画风与流派','数字与图形艺术','curated',[
+      ["低多边形", "low-poly 3D art", "用数量较少、边界清楚的多边形塑造主体。"],
+      ["体素艺术", "voxel art", "用立方体像素块搭建三维人物与场景。"],
+      ["像素艺术", "pixel art", "以清晰像素点阵和有限色板形成复古数字画面。"],
+      ["涂鸦艺术", "graffiti art", "喷漆、粗线、符号和街头文化形成自由视觉表达。"]
+    ]);
+    add('绘画','画风与流派','题材与世界观风格','curated',[
+      ["哥特洛丽塔", "Gothic Lolita style", "暗黑哥特与精致洋装、蕾丝和复古装饰结合。"],
+      ["塔罗牌插画", "tarot-style illustration", "以卡牌边框、象征符号和仪式感人物构图为特色。"],
+      ["动物寓言插画", "animal fable illustration", "动物承担人的角色和故事，常带朴素寓言感。"],
+      ["机甲动漫", "mecha anime style", "以复杂机械、巨型机器人和动漫人物为核心。"]
+    ]);
+    add('绘画','画风与流派','数字与图形艺术','curated',[
+      ["分形艺术", "fractal art", "用自相似、重复递推的结构生成复杂图案。"],
+      ["ASCII 字符画", "ASCII art", "用文字和符号的疏密排列构成图像。"],
+      ["欺视画法", "trompe-l'œil", "用逼真阴影和透视让平面图像看起来真实立体。"],
+      ["玻璃态", "glassmorphism", "半透明磨砂层、边缘高光与前后景叠合的界面质感。"],
+      ["多巴胺艺术", "dopamine art style", "高明度高饱和色彩、愉悦形状和活泼组合。"],
+      ["极简直笔画", "minimalist one-line drawing", "用尽可能少的连续线条概括主体。"]
+    ]);
+    add('绘画','媒介与工艺','颜料与画种','curated',[
+      ["油画", "oil painting", "颜料覆盖力强，可表现厚涂笔触、丰富层次与深沉色彩。"],
+      ["水彩", "watercolor painting", "透明水色、自然晕染和纸面留白形成轻盈感。"],
+      ["水粉", "gouache painting", "不透明水性颜料，色块鲜明且保留哑光手绘感。"],
+      ["丙烯画", "acrylic painting", "干燥较快、色彩鲜明，可兼顾平涂和厚涂。"],
+      ["蛋彩画", "tempera painting", "哑光、细腻、层次清楚的古典绘画媒介。"]
+    ]);
+    add('绘画','媒介与工艺','手绘笔具','curated',[
+      ["彩色铅笔", "colored pencil drawing", "用细密排线和叠色形成温柔、可控的手绘纹理。"],
+      ["炭笔素描", "charcoal drawing", "黑白灰对比强，线条和擦抹痕迹富有表现力。"],
+      ["钢笔淡彩", "pen and wash illustration", "清楚钢笔轮廓配合轻薄透明的水色。"],
+      ["马克笔插画", "marker illustration", "色块干净、叠色明确，常带设计草图感。"]
+    ]);
+    add('绘画','媒介与工艺','版画与印刷','curated',[
+      ["版画", "printmaking", "通过印版转印形成，强调刀法、套色和印刷痕迹。"],
+      ["铜版蚀刻", "copperplate etching", "以精细腐蚀线条、密集排线和古典印刷质感为特色。"],
+      ["凹版雕刻", "intaglio engraving", "线条刻入版面再转印，细节精确且具有历史印刷感。"]
+    ]);
+    add('绘画','媒介与工艺','传统器物工艺','curated',[
+      ["浮雕", "bas-relief", "形象从平面微微凸起，靠高度差与阴影呈现。"],
+      ["景泰蓝", "Cloisonné", "金属丝勾勒纹样并填入珐琅彩，具有华丽东方工艺感。"],
+      ["金箔岩彩", "gold leaf and mineral pigment painting", "矿物颗粒与金属箔结合，呈现厚实、闪烁的东方材质。"],
+      ["漆器", "lacquerware art", "深色漆面、反复打磨与装饰纹样形成温润光泽。"]
+    ]);
+    add('绘画','媒介与工艺','织物与纸艺','curated',[
+      ["刺绣", "embroidered art", "用针线和织物构成图案，强调线迹与布面纹理。"],
+      ["纤维艺术", "fiber art", "以线、布、羊毛等柔软材料构成图像或立体作品。"],
+      ["钩针玩偶", "amigurumi crochet art", "用钩针织成的小型立体玩偶，针脚和填充感明显。"],
+      ["折纸", "origami art", "通过纸张折叠形成几何结构与清晰折痕。"],
+      ["纸雕", "layered paper-cut art", "多层裁切纸张叠加，靠阴影产生纵深。"],
+      ["拼贴", "mixed-media collage", "把纸张、照片、布料等不同材料组合在一个画面中。"]
+    ]);
+    add('绘画','媒介与工艺','传统器物工艺','curated',[
+      ["陶瓷", "glazed ceramic art", "黏土造型与釉面结合，可表现温润、脆亮和手作痕迹。"],
+      ["木雕", "carved wood sculpture", "以刀痕、木纹和立体造型表现自然材料。"],
+      ["金属雕塑", "sculpted metal art", "以金属体块、焊接、锻造或反光表面塑造主体。"]
+    ]);
+    add('绘画','媒介与工艺','数字与模型','curated',[
+      ["数字绘画", "digital painting", "用数字笔刷模拟或超越传统绘画，保留可控笔触。"],
+      ["矢量插画", "vector illustration", "边缘清晰、形状规整、可无损缩放的图形语言。"],
+      ["积木拼搭模型", "interlocking brick model", "用标准积木颗粒搭建人物或场景，强调模块化结构。"],
+      ["微缩模型", "handcrafted miniature diorama", "小比例实体模型与布景，强调真实材质和制作细节。"]
+    ]);
+    add('绘画','媒介与工艺','实验与生活创意','curated',[
+      ["拿铁拉花", "latte art", "用奶泡与咖啡形成图案，适合俯拍和圆形构图。"]
+    ]);
+    add('绘画','媒介与工艺','传统器物工艺','curated',[
+      ["烙画", "pyrography", "用灼热工具在木材等表面烧出深浅线条和图像。"]
+    ]);
+    add('绘画','媒介与工艺','数字与模型','curated',[
+      ["着色线稿", "clean coloring-page line art", "清楚封闭的黑色轮廓，内部保留可填色空白。"]
+    ]);
+    add('绘画','媒介与工艺','实验与生活创意','curated',[
+      ["音流学图案", "cymatics art", "把振动形成的波纹、颗粒和几何秩序视觉化。"],
+      ["水文测绘风", "hydrographic map style", "等深线、河流、水色分区与地图符号组成视觉语言。"],
+      ["物影照片", "photogram", "不经相机镜头，用物体遮挡感光材料留下轮廓。"],
+      ["基尔里安摄影", "Kirlian photography", "主体周围出现电晕状发光轮廓，具有实验与神秘感。"]
+    ]);
+    add('绘画','色彩与配色','配色关系','curated',[
+      ["单色调", "monochromatic palette", "以一种颜色的不同明暗和饱和度组织画面。"],
+      ["双色调", "duotone colors", "全图主要使用两种颜色，统一而具有海报感。"],
+      ["互补色搭配", "complementary color palette", "使用色轮上相对的颜色，形成鲜明对照。"],
+      ["同类色搭配", "analogous color palette", "选择相邻色相，画面自然协调、变化柔和。"],
+      ["冷暖对比", "warm-cool color contrast", "让暖色与冷色并置，强化空间、主体或情绪反差。"]
+    ]);
+    add('绘画','色彩与配色','饱和与明度','curated',[
+      ["高饱和", "highly saturated colors", "颜色浓烈鲜明，视觉冲击强，需避免所有区域争抢注意力。"],
+      ["低饱和", "muted low-saturation colors", "颜色含灰、克制，适合安静、复古或高级灰调。"],
+      ["高明度低饱和", "high-key pastel-muted palette", "颜色浅而柔和，画面清透、轻盈。"]
+    ]);
+    add('绘画','色彩与配色','风格化色系','curated',[
+      ["粉彩色", "pastel colors", "带白的柔和浅色，常用于甜美、梦幻和春日感。"],
+      ["莫兰迪色", "Morandi color palette", "低饱和灰调颜色，氛围安静、柔和、克制。"],
+      ["霓虹色", "neon colors", "像灯管一样鲜亮的发光色，适合夜景与科幻主题。"],
+      ["发光色彩", "luminous colors", "颜色仿佛自身带光，可用来强调能量与视觉焦点。"]
+    ]);
+    add('绘画','色彩与配色','色彩意象','curated',[
+      ["空灵粉", "ethereal pink", "轻盈、飘渺的柔和粉色，温柔中带梦幻感。"],
+      ["月光银", "moonlight silver", "冷亮银灰色，适合月夜、金属和神秘物体。"],
+      ["天体蓝", "celestial blue", "让人联想到天空与宇宙的清澈蓝色。"],
+      ["象牙白", "ivory white", "略带暖意的柔白色，比纯白更温和。"],
+      ["蜜桃粉", "peach pink", "带橙调的柔粉色，常用于肌肤、花朵和温暖氛围。"],
+      ["珊瑚红", "coral red", "带橙感的鲜明红色，活泼而不过于沉重。"],
+      ["琥珀金", "amber gold", "透明、温暖的金黄色，适合灯光、生物光和秋天。"],
+      ["深靛蓝", "deep indigo blue", "接近夜色的深蓝，适合神秘背景与高对比配色。"],
+      ["翡翠绿", "emerald green", "饱和而清透的绿色，具有植物与宝石感。"]
+    ]);
+    add('绘画','色彩与配色','风格化色系','curated',[
+      ["镀铬色", "chrome colors", "带强烈环境反射的冷亮金属色。"],
+      ["复古暖色", "retro warm color palette", "木棕、芥末黄、砖红和奶油白组成怀旧暖调。"],
+      ["冷青色调", "cool teal color grade", "偏青蓝的冷色统一画面，常用于夜景、森林与悬疑。"]
+    ]);
+    add('绘画','光线与明暗','自然光场景','mj',[
+      ["自然光", "natural light", "使用日光或现场自然存在的光，画面更真实、不造作。"]
+    ]);
+    add('绘画','光线与明暗','光质与方向','mj',[
+      ["柔和光", "soft light", "阴影边缘柔软、反差较低，适合人物和治愈画面。"],
+      ["硬光", "hard light", "阴影边缘清晰、反差强，能突出形状和戏剧性。"],
+      ["柔和侧光", "soft side lighting", "光从主体侧面来，既保留立体感又不过于生硬。"],
+      ["逆光", "backlighting", "光源在主体后方，容易形成剪影、轮廓和透光效果。"],
+      ["轮廓光", "rim light", "沿主体边缘形成一圈亮边，把主体从背景中分离。"],
+      ["顶光", "overhead lighting", "光从上方照下，强调顶部平面，在人物眼窝形成深影。"],
+      ["底光", "underlighting", "光从下方向上照，容易产生陌生、戏剧或恐怖感。"]
+    ]);
+    add('绘画','光线与明暗','人像布光','mj',[
+      ["伦勃朗光", "Rembrandt lighting", "人物暗侧脸颊保留一小块三角形亮区的经典布光。"],
+      ["蝴蝶光", "butterfly lighting", "正面偏上照明，在鼻下形成蝴蝶状阴影，常用于人像。"]
+    ]);
+    add('绘画','光线与明暗','光质与方向','mj',[
+      ["漫射光", "diffused lighting", "光被云、柔光布等打散，整体均匀柔和。"]
+    ]);
+    add('绘画','光线与明暗','大气光效','mj',[
+      ["体积光", "volumetric lighting", "能看见光在空气或雾气中传播的光束与空间层次。"],
+      ["丁达尔光", "Tyndall light rays", "光穿过尘埃、烟雾或树林时形成可见光路。"]
+    ]);
+    add('绘画','光线与明暗','自然光场景','mj',[
+      ["黄金时刻", "golden-hour lighting", "日出后或日落前的低角度暖光，柔和且带长影子。"],
+      ["蓝调时刻", "blue-hour lighting", "日出前或日落后天空呈深蓝色的短暂柔和光线。"],
+      ["月光", "moonlight", "以冷色、低亮度的夜间光线照亮主体。"]
+    ]);
+    add('绘画','光线与明暗','光源类型','mj',[
+      ["烛光", "candlelight", "小范围、摇曳的暖色点光，亲密而富有明暗变化。"],
+      ["生物发光", "organic bioluminescence", "光像从生物组织内部透出，并微微照亮附近环境。"],
+      ["黑光", "blacklight / ultraviolet light", "紫外光让特定颜色和荧光材质在暗处发亮。"],
+      ["聚光灯", "spotlight", "把明亮光区集中在主体上，周围保持较暗。"]
+    ]);
+    add('绘画','光线与明暗','大气光效','mj',[
+      ["镜头光晕", "lens flare", "强光进入镜头形成光斑、雾化或线状炫光。"],
+      ["漏光", "light leak", "画面边缘或局部出现不规则暖色亮带，带胶片偶然感。"]
+    ]);
+    add('绘画','光线与明暗','影调与对比','mj',[
+      ["高调照明", "high-key lighting", "整体明亮、阴影少，给人轻盈、干净、积极的感受。"],
+      ["低调照明", "low-key lighting", "大面积暗部配少量关键亮区，强调神秘与戏剧性。"],
+      ["强烈明暗对比", "chiaroscuro / high-contrast lighting", "用显著亮暗反差塑造体积、焦点和戏剧冲突。"],
+      ["过曝柔光", "overexposed soft glow", "亮部有意超出正常曝光，形成朦胧、梦境般的白光。"]
+    ]);
+    add('绘画','氛围与情绪','梦幻与诗意','styles13',[
+      ["梦幻", "dreamlike", "像梦一样轻柔、不完全现实，可搭配柔光、漂浮与粉彩。"],
+      ["空灵", "ethereal", "轻盈、通透、仿佛没有重量，常带安静与超脱感。"]
+    ]);
+    add('绘画','氛围与情绪','治愈与安宁','styles13',[
+      ["治愈", "healing and comforting", "让观众感到被安慰，常用日常、柔光、自然和温和配色。"],
+      ["宁静", "serene", "平稳、安静、少有冲突，适合自然风景与缓慢节奏。"],
+      ["温暖", "warm and cozy", "通过暖色、柔和光和生活细节带来亲切安全感。"]
+    ]);
+    add('绘画','氛围与情绪','梦幻与诗意','styles13',[
+      ["浪漫", "romantic", "强调亲密、柔美与情感共鸣，可用花、柔光和优雅色彩。"]
+    ]);
+    add('绘画','氛围与情绪','孤独与忧郁','styles13',[
+      ["孤独", "solitary", "突出一个人或物与广阔环境之间的距离。"],
+      ["疏离", "detached and distant", "减少亲密互动和暖色，让观众保持情感距离。"]
+    ]);
+    add('绘画','氛围与情绪','神秘与紧张','styles13',[
+      ["神秘", "mysterious", "保留部分未知，不把所有信息一次看清。"],
+      ["悬疑", "suspenseful", "让危险或答案仿佛即将出现，常用暗部、遮挡和引导视线。"],
+      ["紧张", "tense", "通过紧凑构图、强对比、倾斜和快速动作制造压力。"],
+      ["不安", "unsettling", "让熟悉事物出现轻微异常，产生难以放松的感觉。"]
+    ]);
+    add('绘画','氛围与情绪','宏大与崇高','styles13',[
+      ["史诗感", "epic", "用巨大尺度、强烈光影和关键动作营造宏大叙事。"],
+      ["壮阔", "majestic and vast", "突出天地、建筑或群体的巨大规模与开阔视野。"]
+    ]);
+    add('绘画','氛围与情绪','趣味与幽默','styles13',[
+      ["荒诞", "absurd", "把不协调、夸张或反常元素并置，产生幽默或讽刺。"],
+      ["幽默", "playful and humorous", "用表情、比例、动作或情境反差制造轻松趣味。"],
+      ["童趣", "childlike wonder", "以好奇、简单形状和明快色彩表现孩童式想象。"]
+    ]);
+    add('绘画','氛围与情绪','孤独与忧郁','styles13',[
+      ["怀旧", "nostalgic", "通过旧物、胶片、复古色彩和生活场景唤起过去。"],
+      ["忧郁", "melancholic", "情绪低沉但克制，常用冷色、雨、留白与孤独人物。"]
+    ]);
+    add('绘画','氛围与情绪','宏大与崇高','styles13',[
+      ["神圣", "sacred and transcendent", "用对称、上升线条、光与仪式性构图表现崇高。"]
+    ]);
+    add('绘画','氛围与情绪','神秘与紧张','styles13',[
+      ["压迫感", "oppressive", "通过巨大体量、狭窄空间、低视角或暗色制造心理压力。"]
+    ]);
+    add('绘画','氛围与情绪','治愈与安宁','styles13',[
+      ["松弛感", "relaxed and effortless", "姿态自然、节奏从容，不过度摆拍和修饰。"]
+    ]);
+    add('绘画','氛围与情绪','梦幻与诗意','styles13',[
+      ["诗意", "poetic", "用含蓄象征、节奏与留白表达情绪，而非直白说明。"]
+    ]);
+    add('绘画','氛围与情绪','治愈与安宁','styles13',[
+      ["生活气息", "lived-in and authentic", "保留使用痕迹、杂物和自然动作，让场景像真实有人生活。"]
+    ]);
+    add('绘画','构图与布局','经典构图法则','curated',[
+      ["居中构图", "centered composition", "主体放在画面中心，直接、稳定、容易形成仪式感。"],
+      ["对称构图", "symmetrical composition", "左右或上下元素相互呼应，强调秩序、平衡与庄严。"],
+      ["非对称平衡", "asymmetrical balance", "两边不相同，但用大小、颜色和留白取得视觉平衡。"],
+      ["三分法构图", "rule-of-thirds composition", "把主体放在横竖三分线或交点附近，画面自然不呆板。"],
+      ["黄金分割构图", "golden-ratio composition", "按接近黄金比例的位置组织视觉焦点与空间。"],
+      ["对角线构图", "diagonal composition", "用斜线贯穿主体或动作，增强方向和动感。"],
+      ["三角形构图", "triangular composition", "人物或物体形成三角关系，稳定且有层次。"]
+    ]);
+    add('绘画','构图与布局','引导与框架','curated',[
+      ["引导线构图", "leading-lines composition", "用道路、栏杆、光线等线条把视线带向主体。"],
+      ["框架式构图", "frame within a frame", "用门窗、树枝或洞口围住主体，增加层次和聚焦。"]
+    ]);
+    add('绘画','构图与布局','经典构图法则','curated',[
+      ["径向构图", "radial composition", "元素从中心向外放射，或从四周围向中心。"]
+    ]);
+    add('绘画','构图与布局','疏密与留白','curated',[
+      ["重复与节奏", "repetition and visual rhythm", "相似形状按规律重复，形成秩序和视觉音乐感。"],
+      ["留白", "generous negative space", "有意保留大片空白，让主体更突出、情绪更从容。"],
+      ["满版构图", "full-bleed dense composition", "元素铺到画面边缘，形成包裹感和丰富细节。"]
+    ]);
+    add('绘画','构图与布局','空间与层次','curated',[
+      ["分层构图", "layered composition", "元素前后叠放，靠遮挡和大小差建立空间。"],
+      ["前中远景", "foreground, midground and background", "明确安排三个空间层，让画面有路径和纵深。"]
+    ]);
+    add('绘画','构图与布局','风格化布局','curated',[
+      ["剪影构图", "silhouette-driven composition", "先用外轮廓识别主体，减少内部细节干扰。"],
+      ["主体局部出框", "subject partially cropped by the frame", "主体的一部分伸出画面，增强尺度与临场感。"],
+      ["极端比例", "extreme scale contrast", "让巨大与极小主体同框，强化震撼或荒诞。"]
+    ]);
+    add('绘画','构图与布局','疏密与留白','curated',[
+      ["疏密对比", "dense and sparse contrast", "细节密集区与空白区相互衬托，避免画面平均用力。"]
+    ]);
+    add('绘画','构图与布局','引导与框架','curated',[
+      ["视线引导", "clear visual hierarchy", "用位置、亮度、颜色与大小安排观看顺序。"]
+    ]);
+    add('绘画','构图与布局','风格化布局','curated',[
+      ["图案化布局", "pattern-based composition", "把人物或物件组织成装饰性图案，弱化写实空间。"],
+      ["紧凑群像", "tightly arranged group composition", "人物彼此靠近和遮挡，强调关系与整体轮廓。"],
+      ["水平行进构图", "horizontal procession composition", "人物沿横向依次展开，适合旅途、队列和叙事群像。"],
+      ["舞台式构图", "stage-like composition", "像舞台一样正面安排角色与道具，便于看清互动。"]
+    ]);
+    add('绘画','景别与视角','景别范围','camera',[
+      ["大远景", "extreme long shot", "人物很小，主要展示辽阔环境与尺度。"],
+      ["远景", "long shot / wide shot", "展示完整人物与周围环境的关系。"],
+      ["全景", "full shot", "完整拍到人物全身或一个完整场景。"],
+      ["中远景", "medium long shot", "通常取到膝盖以上，兼顾动作与部分表情。"],
+      ["中景", "medium shot", "通常取到腰部以上，适合动作和对话。"],
+      ["中近景", "medium close-up", "通常取到胸部以上，更关注表情与内心。"],
+      ["近景", "close shot", "主体占画面较大比例，背景作用减弱。"],
+      ["特写", "close-up", "聚焦面部或关键物件，强调情绪与重要细节。"],
+      ["大特写", "extreme close-up", "只拍眼睛、嘴唇、手指等局部，形成强烈强调。"],
+      ["微距视角", "macro perspective", "极近距离呈现肉眼不易注意的小纹理。"]
+    ]);
+    add('绘画','景别与视角','观看角度','camera',[
+      ["平视视角", "eye-level view", "镜头接近人眼高度，观看感受自然、中性。"],
+      ["俯视视角", "high-angle view", "从较高处向下看，容易显小、显弱或交代布局。"],
+      ["鸟瞰视角", "bird's-eye view", "从接近正上方看，强调图案、路径和全局关系。"],
+      ["仰视视角", "low-angle view", "从较低处向上看，增强高大、力量或压迫。"],
+      ["倾斜视角", "Dutch angle / canted angle", "水平线有意倾斜，制造失衡、混乱或不安。"],
+      ["等距视角", "isometric view", "以固定角度呈现三维空间，像立体模型或游戏场景。"]
+    ]);
+    add('绘画','景别与视角','特殊镜头视角','camera',[
+      ["鱼眼视角", "fisheye perspective", "超广角并带明显桶形弯曲，产生夸张空间感。"],
+      ["圆形鱼眼", "circular fisheye lens", "画面呈圆形并覆盖极宽视野，边缘畸变明显。"]
+    ]);
+    add('绘画','景别与视角','人物视点','camera',[
+      ["正面视角", "front view", "主体正对观众，直接、稳定，适合肖像和造型展示。"],
+      ["侧面视角", "side view", "从主体侧面观看，强调轮廓、方向与动作。"],
+      ["背面视角", "rear view", "从主体背后看，保留身份悬念并引导观众看向同方向。"],
+      ["过肩视角", "over-the-shoulder view", "隔着一个人的肩背看另一个主体，常用于对话关系。"],
+      ["主观视角", "point-of-view / POV", "让观众像从角色眼睛里看到现场。"],
+      ["双重视角", "dual perspective", "在同一画面中并置两个不同观看角度或空间。"],
+      ["镜中视角", "reflection shot", "借镜子、水面等反射观看主体，增加层次与心理意味。"]
+    ]);
+    add('绘画','景别与视角','特殊镜头视角','camera',[
+      ["移轴摄影", "tilt-shift photography", "改变焦平面或透视，使真实场景像微缩模型。"]
+    ]);
+    add('绘画','景别与视角','光学与曝光效果','camera',[
+      ["散景", "bokeh", "焦外光点与背景呈柔和模糊，突出主体并营造梦幻感。"],
+      ["长曝光", "long-exposure photography", "用较长曝光记录运动轨迹，如车轨、光绘与雾化水面。"],
+      ["红外摄影", "infrared photography", "呈现不同于日常可见光的色彩和植物反射效果。"]
+    ]);
+    add('绘画','材质与细节','手绘痕迹','styles13',[
+      ["纸面纹理", "visible paper grain", "能看见纸张纤维和细微颗粒，增强手绘载体感。"],
+      ["干笔刷痕", "dry-brush texture", "颜料较少时留下断续、飞白的笔触。"],
+      ["细密排线", "fine directional hatching", "用成组细线塑造明暗、毛发或织物方向。"],
+      ["不规则手绘边缘", "irregular hand-drawn edges", "轮廓保留轻微手工变化，不像矢量那样机械光滑。"]
+    ]);
+    add('绘画','材质与细节','表面质感','styles13',[
+      ["哑光质感", "matte finish", "表面不强烈反光，视觉柔和、克制。"],
+      ["光滑塑料感", "glossy plastic surface", "表面平滑且高光明显；不想要时可放入排除词。"],
+      ["粗糙表面", "rough tactile surface", "表面有可见凹凸和颗粒，强调触感。"]
+    ]);
+    add('绘画','材质与细节','织物与绒毛','styles13',[
+      ["蓬松", "fluffy", "柔软、轻盈、松散，像毛绒、云朵或羽毛。"],
+      ["细密绒毛", "fine soft fuzz", "主体边缘覆盖细小柔软纤维，逆光时尤其明显。"],
+      ["缎面纹理", "satin texture", "柔和、连续、沿曲面流动的丝缎反光。"],
+      ["丝绸垂坠", "flowing silk drape", "轻薄光滑并形成自然柔软褶皱。"],
+      ["粗织棉麻", "coarse woven cotton and linen", "织纹明显、朴素自然，适合手工与乡村主题。"],
+      ["羊毛针毡", "needle-felted wool", "纤维被压实成雕塑形状，仍保留毛毡表面。"]
+    ]);
+    add('绘画','材质与细节','材质物性','styles13',[
+      ["透明材质", "transparent material", "光能穿过并折射，可看到后方景象。"],
+      ["半透明材质", "translucent material", "光能部分穿过但看不清后方，形成柔和透光。"]
+    ]);
+    add('绘画','材质与细节','表面质感','styles13',[
+      ["湿润表面", "wet surface", "带水珠、反射和较深颜色，增强雨后或水下感。"]
+    ]);
+    add('绘画','材质与细节','材质物性','styles13',[
+      ["苔藓覆盖", "moss-covered texture", "细小绿色植物覆盖岩石或树皮，带来湿润生机。"],
+      ["自然木纹", "natural wood grain", "保留木头的年轮、纤维与色泽变化。"],
+      ["金属反射", "reflective metal surface", "清楚反射环境和高光，强调硬度与冷感。"]
+    ]);
+    add('绘画','材质与细节','摄影质感与焦点','styles13',[
+      ["真实接触阴影", "realistic contact shadows", "物体接触地面的位置有自然暗部，让主体不漂浮。"],
+      ["胶片颗粒", "subtle film grain", "带细小、不规则颗粒的摄影质感，避免过量噪声。"],
+      ["浅景深", "shallow depth of field", "主体清楚、前后景模糊，用虚实分离注意力。"],
+      ["深焦", "deep focus", "前景、中景和背景都较清楚，便于同时读取多层信息。"],
+      ["失焦", "intentionally out of focus", "有意让画面模糊，表现梦境、情绪或视觉失常。"],
+      ["动态模糊", "motion blur", "移动主体或背景拖出方向性模糊，强调速度。"]
+    ]);
+    add('绘画','材质与细节','表面质感','styles13',[
+      ["高细节纹理", "highly detailed textures", "加强材质、表面和微小结构，但应与主体描述配合。"]
+    ]);
+    add('绘画','材质与细节','手绘痕迹','styles13',[
+      ["手工制作痕迹", "visible handmade imperfections", "保留轻微不对称、指纹、针脚或裁切痕迹。"]
+    ]);
+    add('绘画','材质与细节','摄影质感与焦点','styles13',[
+      ["层叠视差", "layered parallax", "前后层以不同速度或清晰度形成空间深度。"],
+      ["清晰焦点", "sharp focal point", "让最重要的主体或细节保持清楚，避免全图平均锐利。"]
+    ]);
+    // ===== 视频词汇：一级分类 → 二级细分 =====
+    add('视频','视频景别','远景系列','shots',[
+      ["极大远景", "extreme wide shot (EWS)", "把主体放进极大的环境中，用来建立世界与规模。", "开场、辽阔地貌、人物在天地间的渺小感。"],
+      ["大远景", "extreme long shot (ELS)", "环境占绝对主体，人物可能只是画面中的一个小点。", "交代地点、自然规模、孤独或史诗开场。"],
+      ["全远景", "very long shot (VLS)", "人物仍完整可见，但环境信息明显多于人物细节。", "强调人物与环境的距离和情感疏离。"],
+      ["远景", "long shot (LS)", "完整展示人物和较多环境，让观众理解「谁在哪里」。", "建立场景、群体动作、人物与环境关系。"],
+      ["广角全景", "wide shot (WS)", "用较宽视野交代完整动作与空间。", "武打、舞蹈、建筑、多人调度。"],
+      ["全景", "full shot (FS)", "人物从头到脚完整入镜，环境仍有存在感。", "全身动作、服装展示、人物出场。"]
+    ]);
+    add('视频','视频景别','中近景系列','shots',[
+      ["中远景", "medium long shot (MLS)", "通常拍膝盖以上，也叫七分身或四分之三镜头。", "动作意图、人物站位、对话前的关系建立。"],
+      ["牛仔镜头", "cowboy shot (CS)", "通常从大腿中部开始取景，能拍到腰部装备。", "西部片、持枪人物、带道具的出场。"],
+      ["中景", "medium shot (MS)", "通常拍腰部以上，能兼顾动作、表情与少量背景。", "对话、操作物件、日常叙事。"],
+      ["中近景", "medium close-up (MCU)", "通常拍胸部以上，注意力更集中在人物表情。", "情绪逐渐加深、重要台词、单人 reaction。"],
+      ["近景", "close shot", "比中近景更靠近主体，背景进一步退居次要。", "看清表情、拉近人物关系。"]
+    ]);
+    add('视频','视频景别','特写与功能镜头','shots',[
+      ["特写", "close-up (CU)", "画面聚焦整张脸或一个关键物件。", "情绪重点、关键道具、观众必须注意的信息。"],
+      ["全特写", "choker shot", "大致从眉毛到嘴唇，不带肩部，比大特写稍宽。", "高压对话、强烈情绪聚焦。"],
+      ["大特写", "big close-up (BCU)", "从额头到下巴的紧凑面部取景。", "情绪爆发、人物内心被放大的瞬间。"],
+      ["极特写", "extreme close-up (ECU)", "只拍眼睛、汗滴、手指等极小局部。", "悬念、象征、决定性动作或微小细节。"],
+      ["插入镜头", "insert shot", "短暂插入一个物件或局部信息，再回主镜头。", "手机屏幕、信件、计时器、关键线索。"],
+      ["反应镜头", "reaction shot", "拍人物听到或看到某事后的反应，而不是只拍说话者。", "对话、惊喜、冲突、喜剧节奏。"]
+    ]);
+    add('视频','镜头角度','俯仰角度','camera',[
+      ["平视机位", "eye-level shot", "镜头与人物视线接近，感受中性自然。", "日常对话、纪实、平等的人物关系。"],
+      ["俯拍机位", "high-angle shot", "从高处向下拍，主体容易显得渺小或处于弱势。", "表现脆弱、压迫、人物被环境吞没。"],
+      ["仰拍机位", "low-angle shot", "从低处向上拍，让主体更高大、有力量或压迫感。", "英雄出场、权威人物、巨大建筑。"],
+      ["鸟瞰机位", "bird's-eye view shot", "接近正上方俯看全局，强调布局和图案。", "人群、城市、桌面、追逐路线。"],
+      ["倾斜机位", "Dutch angle / canted shot", "有意让画面水平线倾斜。", "失衡、混乱、醉酒、危险临近。"],
+      ["极端俯仰角", "extreme angle shot", "使用非常夸张的俯视或仰视角度。", "强烈戏剧性、极端力量关系。"],
+      ["倒置画面", "inverted shot", "将画面上下颠倒，挑战正常观看习惯。", "梦境、混乱、异常心理状态。"]
+    ]);
+    add('视频','镜头角度','视点关系','camera',[
+      ["主观视角", "point-of-view shot (POV)", "画面模拟角色亲眼所见，让观众进入角色位置。", "追逐、探索、沉浸式互动。"],
+      ["越肩镜头", "over-the-shoulder shot (OTS)", "从角色肩膀后方拍另一人或目标。", "对话、观察、建立两人空间关系。"],
+      ["侧面机位", "side-angle shot", "从侧面观察主体，强调运动方向与轮廓。", "行走、奔跑、骑行与横向动作。"],
+      ["角落窥视", "corner shot", "从房间或建筑角落等不寻常位置观看。", "窥视、监视、陌生与不安。"],
+      ["镜中视角", "reflection shot", "通过镜子或反射表面观察人物。", "自我审视、双重身份、复杂空间。"]
+    ]);
+    add('视频','镜头角度','特殊机位','camera',[
+      ["透视变化", "perspective shift shot", "机位或视角变化，逐渐露出新的信息。", "揭示隐藏人物、环境另一层、意外转折。"],
+      ["低角度跟拍", "low-angle tracking shot", "保持较低机位并随主体移动。", "脚步、奔跑、巨大主体、力量感。"],
+      ["多机位视角", "multi-camera perspective", "同一场景从多个角度呈现。", "复杂动作、对话与多线信息。"]
+    ]);
+    add('视频','基础运镜','固定与推拉','move1',[
+      ["固定镜头", "static shot / fixed shot", "机位不动，画面变化完全由主体动作和光线完成。", "对话、情绪、产品静态展示、纪实。", "固定机位，中景，画面完全静止。主体自然动作，柔和侧光，安静氛围。"],
+      ["推镜头", "push in / dolly in", "摄像机向主体靠近，景别逐渐变小，注意力被拉近。", "强调细节、情绪升级、悬疑揭示。", "缓慢推镜头，从全景平稳推进至面部特写，背景逐渐虚化。"],
+      ["拉镜头", "pull out / dolly out", "摄像机远离主体，逐渐露出更大的环境。", "场景揭示、孤独感、片尾收束。", "拉镜头，从人物特写缓缓后退，逐步揭示空旷雪原，人物最终变成小点。"]
+    ]);
+    add('视频','基础运镜','摇镜','move1',[
+      ["水平摇镜", "pan shot", "机位基本不动，镜头像转头一样水平左右摇。", "展示空间、跟随横向动作、切换视线。", "水平摇镜，从左向右缓慢扫过书房，最终停在窗边人物。"],
+      ["左摇镜头", "pan left shot", "镜头沿水平方向向左摇。", "揭示左侧信息或跟随向左运动。"],
+      ["右摇镜头", "pan right shot", "镜头沿水平方向向右摇。", "揭示右侧信息或跟随向右运动。"],
+      ["垂直摇镜", "tilt shot", "机位基本不动，镜头像抬头或低头一样上下摇。", "人物出场、建筑高度、纵向空间。", "垂直向上摇镜，从脚部缓缓上移至人物面部。"],
+      ["向上摇镜", "tilt up shot", "镜头逐渐抬向高处。", "从脚到头揭示人物、展示高大物体。"],
+      ["向下摇镜", "tilt down shot", "镜头逐渐向下方转动。", "从天空到地面、从人物到手中物件。"]
+    ]);
+    add('视频','基础运镜','跟拍','move1',[
+      ["跟随镜头", "follow shot / tracking shot", "镜头跟随主体移动，让主体在画面中保持相对稳定。", "行走、奔跑、追逐、旅拍。", "跟随镜头，从身后紧跟人物穿过夜市，两侧灯光与人群掠过。"],
+      ["平行跟拍", "parallel tracking shot", "镜头与主体同向、近似并排移动。", "骑行、跑步、车窗人物、侧向动作。"],
+      ["对角跟拍", "diagonal tracking shot", "镜头沿主体斜侧方向跟随移动。", "滑板、舞蹈、需要立体方向感的动作。"],
+      ["手持镜头", "handheld shot", "保留轻微或明显手持晃动，带来现场感。", "纪实、追逐、紧张、Vlog。"],
+      ["稳定器跟拍", "stabilized follow shot", "借助稳定器平滑地跟随主体，移动但不过度晃动。", "长镜头、室内穿梭、流畅人物跟随。"]
+    ]);
+    add('视频','基础运镜','移动与揭示','move1',[
+      ["静止揭示", "static reveal shot", "镜头不动，主体通过入画、遮挡离开或光线变化被揭示。", "简洁出场、喜剧、悬念。"],
+      ["横移镜头", "trucking shot", "整台摄像机向左或向右平移，而不是只在原地转头。", "展示一排物体、保持侧面视角跟随。"],
+      ["前进镜头", "dolly shot", "镜头装在移动装置上平滑前进或后退，强调真实空间位移。", "需要平滑、连续空间运动的场景。"]
+    ]);
+    add('视频','进阶运镜','环绕与弧线','move1',[
+      ["环绕镜头", "circular tracking shot / orbit shot", "镜头围绕主体做弧形或圆形移动。", "人物高光、产品展示、舞蹈、史诗时刻。", "镜头围绕主体做360度匀速环绕，展示全貌与环境。"],
+      ["360度环绕", "360-degree circular shot", "镜头完整围绕主体一周。", "全方位展示、重要人物出场。"],
+      ["半圆环绕", "180-degree arc shot", "镜头围绕主体走半圈，常从正面转到背面。", "关系变化、角色两面性、柔和转场。"],
+      ["弧线运镜", "arc shot", "镜头沿较短弧线绕主体移动，不必完成半圈。", "轻微改变视角、增加立体感。"]
+    ]);
+    add('视频','进阶运镜','升降与航拍','move1',[
+      ["升降镜头", "crane shot / elevator shot", "整个机位在垂直方向上升或下降，不只是转动镜头。", "宏大揭示、从地面到航拍、壮观开场。", "镜头从人物身旁垂直上升至高空，逐渐揭示整座城市。"],
+      ["摇臂镜头", "jib shot", "像摇臂一样同时进行升降与水平移动，运动幅度较大。", "开幕、群像、建筑、场地全貌。"],
+      ["无人机俯冲", "drone dive shot", "从空中高速向地面或主体下降。", "震撼开场、极限运动、场景快速建立。"],
+      ["空中到地面", "drone-like aerial to ground level", "从航拍平稳下降并过渡到地面视角。", "旅行、地点介绍、由宏大到人物。"]
+    ]);
+    add('视频','进阶运镜','变焦与甩镜','move1',[
+      ["滑动变焦", "dolly zoom / vertigo effect", "移动机位同时反向变焦，主体大小相对稳定而背景透视改变。", "震惊、恐惧、顿悟、现实扭曲。", "希区柯克变焦，主体大小保持不变，背景走廊强烈拉伸。"],
+      ["电影式推轨变焦", "cinematic dolly zoom", "用电影化平滑运动呈现背景拉伸或压缩。", "心理冲击、科幻、悬疑。"],
+      ["快速甩镜", "whip pan", "镜头快速水平甩动，过程产生强烈运动模糊。", "视线转移、节奏加速、场景切换。", "画面从人物面部极速向右甩出，稳定后对准窗外飞船。"],
+      ["高速甩镜", "high-speed whip pan", "比常规甩镜更急促，在多个目标之间快速转移。", "动作、喜剧、快速转场。"]
+    ]);
+    add('视频','进阶运镜','旋转与滚动','move1',[
+      ["旋转镜头", "rotating shot / roll shot", "镜头沿自身轴线旋转，画面方向随之改变。", "失重、眩晕、梦幻、异常状态。"],
+      ["顺时针滚动", "roll clockwise shot", "画面沿镜头轴线顺时针旋转。", "风格化运动、转场。"],
+      ["逆时针滚动", "roll counter-clockwise shot", "画面沿镜头轴线逆时针旋转。", "风格化运动、反向转场。"]
+    ]);
+    add('视频','进阶运镜','穿梭与穿越','move1',[
+      ["穿梭运镜", "tunnel shot", "镜头沿狭窄通道持续推进，像穿过隧道进入另一空间。", "建筑探索、空间穿越、沉浸式转场。"],
+      ["FPV穿梭", "FPV drone shot", "模拟第一人称飞行器高速穿越障碍和空间。", "极限运动、建筑穿梭、强烈速度感。"],
+      ["贴地飞行", "low-altitude FPV shot", "镜头贴近地面或水面快速掠过。", "追逐、自然地貌、速度展示。"],
+      ["破窗穿越", "window pass-through shot", "镜头穿过窗框或开口进入另一侧空间。", "室内外转换、无缝场景变化。"],
+      ["水面入水", "water-entry camera transition", "镜头跟随主体接触并进入水面，视觉和声音同时改变。", "游泳、跳水、现实到梦境。"],
+      ["水下镜头", "underwater shot", "镜头处于水下，呈现折射、浮力与特殊光线。", "探索、梦幻、失重与宁静。"]
+    ]);
+    add('视频','进阶运镜','动感与揭示','move1',[
+      ["悬浮镜头", "floating shot", "镜头像没有重量一样平滑漂移。", "梦境、超现实、神秘空间。"],
+      ["振动镜头", "shaky cam shot", "故意加强摄影机抖动，制造混乱与紧迫。", "灾难、打斗、恐慌。"],
+      ["稳定器冲刺", "stabilized sprint shot", "镜头高速跟随冲刺主体，同时保持相对稳定。", "追逐、动作戏、紧张移动。"],
+      ["手持跟随急停", "handheld follow with sudden stop", "手持跟拍主体，并在主体突然停下时同步急停。", "意外发现、悬念、纪实动作。"],
+      ["动态镜头", "dynamic shot", "通过快速移动、转动或变焦强化动作与情绪。", "高速动作、能量爆发。"],
+      ["揭示镜头", "reveal shot", "通过移动、遮挡或焦点变化逐步露出重要信息。", "人物出场、场景答案、悬念回收。"]
+    ]);
+    add('视频','进阶运镜','穿梭与穿越','move1',[
+      ["穿透镜头", "through-the-object shot", "隔着玻璃、屏幕或透明物体观察主体。", "层次、距离、窥视与隔离感。"]
+    ]);
+    add('视频','焦点与镜头','变焦操作','camera',[
+      ["变焦镜头", "zoom shot", "机位不动，通过改变焦距让视角拉近或拉远。", "快速强调、纪实感、与推镜头区分使用。"],
+      ["推近变焦", "zoom in shot", "焦距变长，画面放大主体，但空间透视不像推镜那样变化。", "突出细节、快速聚焦。"],
+      ["拉远变焦", "zoom out shot", "焦距变短，画面容纳更多环境。", "揭示环境、扩大信息范围。"],
+      ["急速变焦", "snap zoom shot", "非常快速地变焦到主体。", "突然意识到、喜剧、惊愕。"]
+    ]);
+    add('视频','焦点与镜头','焦点控制','camera',[
+      ["移焦", "rack focus / focus pull", "焦点从前景移到后景，或从一个主体转到另一个。", "转移注意力、揭示隐藏信息。"],
+      ["深焦镜头", "deep focus shot", "前中后景都保持清楚。", "多层叙事、复杂调度。"],
+      ["虚焦镜头", "out-of-focus shot", "有意让画面失去清晰焦点。", "梦境、眩晕、情绪失常。"],
+      ["双重对焦", "dual focus shot", "前后两个不同距离的主体都保持清楚。", "同时呈现两条信息或关系。"]
+    ]);
+    add('视频','焦点与镜头','焦段与画幅','camera',[
+      ["微距镜头", "macro shot", "极近距离拍摄细小主体和纹理。", "昆虫、产品材质、水滴与微小动作。"],
+      ["广角镜头", "wide-angle shot", "视野更宽，空间纵深和近大远小更明显。", "环境、狭小空间、夸张动作。"],
+      ["超广角镜头", "ultra-wide-angle shot", "容纳极宽视野并强化空间尺度。", "宏大场景、主体在环境中的渺小。"],
+      ["鱼眼镜头", "fisheye shot", "超广角并产生明显弯曲畸变。", "怪异、夸张、滑板与实验影像。"],
+      ["长焦压缩", "telephoto compression", "用长焦让远近物体看起来更靠近。", "城市层次、人群压缩、远处主体。"],
+      ["变形宽银幕", "anamorphic lens look", "宽银幕比例、椭圆散景和横向光晕的电影镜头感。", "科幻、史诗、电影广告。"]
+    ]);
+    add('视频','焦点与镜头','特殊成像','camera',[
+      ["夜视镜头", "night-vision shot", "以绿色或其他单色模拟夜视设备画面。", "夜间观察、悬疑、监控感。"],
+      ["热成像镜头", "thermal-imaging shot", "用颜色表现热量分布，而非普通可见光。", "搜救、科幻、特殊观察视角。"],
+      ["负片镜头", "negative-film shot", "颜色与明暗反转，形成异常视觉。", "梦境、精神错乱、实验风格。"],
+      ["全息镜头", "holographic shot", "以透明发光三维影像表现全息科技。", "未来界面、科幻角色与信息展示。"],
+      ["多镜头同场", "multi-angle coverage", "同一动作由多个机位角度分别呈现。", "动作拆解、重要时刻重复强调。"]
+    ]);
+    add('视频','速度与时间','快慢动作','camera',[
+      ["慢动作", "slow motion", "把动作放慢，突出细节、重量和情绪。", "水花、回头、情绪高潮、运动瞬间。"],
+      ["极限慢动作", "extreme slow motion", "以极慢速度呈现快速发生的瞬间。", "爆裂、液体、运动、强烈戏剧瞬间。"],
+      ["快动作", "fast motion", "把动作加快，产生紧迫、效率或喜剧感。", "忙碌人群、快速准备、滑稽动作。"]
+    ]);
+    add('视频','速度与时间','延时与长曝','camera',[
+      ["延时摄影", "time-lapse", "压缩较长时间的变化，快速呈现云、光影和城市流动。", "日出日落、云海、建造、人群。"],
+      ["弧线延时", "time-lapse arc", "在延时变化中，镜头沿弧线绕主体移动。", "地标、时间流逝与空间展示。"],
+      ["慢速摇镜", "slow-motion pan", "以缓慢节奏平移观看场景。", "梦境、回忆、抒情空间展示。"]
+    ]);
+    add('视频','速度与时间','变速与定格','camera',[
+      ["变速镜头", "speed ramp", "同一镜头中由正常速度逐渐或突然变为快慢动作。", "动作高潮、节奏强调、转场。"],
+      ["定格画面", "freeze frame", "运动画面停在某一帧，形成瞬间凝固。", "强调结局、人物介绍、喜剧定格。"],
+      ["倒放", "reverse motion", "动作按相反时间顺序播放。", "物体复原、魔法、幽默与时间逆转。"],
+      ["跳帧", "frame jump / skip-frame effect", "抽掉部分画面，让动作断续跳动。", "高节奏追逐、实验影像、定格感。"],
+      ["低帧率", "low-frame-rate shot", "动作不那么连续，产生粗糙或超现实节奏。", "复古动画、梦境、实验风格。"],
+      ["循环镜头", "seamless loop shot", "结尾能自然接回开头，动作可无缝重复。", "短循环动画、背景视频、 mesmerising 动作。"]
+    ]);
+    add('视频','速度与时间','延时与长曝','camera',[
+      ["长曝光拖影", "long-exposure motion trails", "移动光源或主体留下连续轨迹。", "车流、舞蹈、光绘、速度感。"]
+    ]);
+    add('视频','速度与时间','时间特效','camera',[
+      ["时间重置", "time reset shot", "同一事件重复或回放，并呈现不同细节。", "悬疑、循环叙事、伏笔揭示。"],
+      ["时空扭曲", "spacetime warp shot", "用视觉变形表现时间或空间重叠、弯折。", "科幻、穿越、梦境。"],
+      ["色彩时间转变", "color transition through time", "借色调变化表现时间流逝与时代改变。", "昼夜、四季、过去到现在。"]
+    ]);
+    add('视频','转场与剪辑','遮挡与穿越转场','move2',[
+      ["人物遮挡转场", "body wipe transition", "人物经过并完全挡住镜头，遮挡瞬间换场景。", "旅行、换装、地点切换。", "人物从镜头前走过完全遮挡画面，遮挡瞬间切换至新场景，人物离开后过渡完成。"],
+      ["物体遮挡转场", "object wipe transition", "手掌或物体覆盖画面，在不可见的一瞬完成切换。", "变装、变物、产品展示。", "手掌覆盖镜头，覆盖瞬间完成服装与场景切换，手移开后展示新画面。"],
+      ["穿越转场", "pass-through transition", "镜头持续推入门、书、镜子等物体并进入新场景。", "现实到幻想、空间穿梭。", "镜头推入一本旧书并穿过书页，进入书中的漂浮岛屿世界。"]
+    ]);
+    add('视频','转场与剪辑','匹配转场','move2',[
+      ["形状匹配转场", "shape match cut", "利用前后画面相似的轮廓或形状完成切换。", "产品联想、尺度反差、视觉诗意。", "咖啡拉花的圆形旋涡放大，匹配切换为太空中的台风云团。"],
+      ["动作匹配转场", "action match cut", "在动作关键点切到另一场景中方向与节奏一致的动作。", "跨时空动作、角色连接、运动剪辑。"],
+      ["色彩匹配转场", "color match transition", "前后画面以相同主色充满画面，再完成切换。", "不同地点、产品系列、季节变化。"]
+    ]);
+    add('视频','转场与剪辑','动感转场','move2',[
+      ["变速转场", "speed-ramp transition", "画面突然加速并模糊，减速清晰后已在新场景。", "城市到自然、节奏反差、时尚短片。"],
+      ["闪白转场", "white flash transition", "瞬间过曝为纯白，白光退去后出现新画面。", "闪电、爆炸、梦境、强烈时空变化。"],
+      ["闪黑转场", "black flash transition", "瞬间完全变黑，再从黑暗中显出新场景。", "悬念、闭眼、空间转换。"],
+      ["甩镜转场", "whip-pan transition", "利用快速甩镜产生的运动模糊切换场景。", "地点切换、角色切换、快节奏视频。"],
+      ["旋转转场", "spin transition", "通过镜头或画面旋转进入新场景。", "时尚、舞蹈、幻想。"]
+    ]);
+    add('视频','转场与剪辑','遮挡与穿越转场','move2',[
+      ["遮挡划变", "wipe transition", "新画面沿某个方向或形状推开旧画面。", "明确段落切换、复古或图形化风格。"]
+    ]);
+    add('视频','转场与剪辑','基础切换','move2',[
+      ["硬切", "hard cut", "不做特效，直接从上一画面切到下一画面。", "动作连续、对话、紧凑节奏。"],
+      ["跳切", "jump cut", "同主体相近视角中删去一段时间，产生明显跳跃。", "时间压缩、Vlog、紧张或幽默。"],
+      ["叠化", "dissolve", "上一画面逐渐消失，同时下一画面逐渐显现。", "时间流逝、回忆、柔和衔接。"],
+      ["淡入淡出", "fade in / fade out", "画面从黑场或白场出现，或逐渐消失到黑场白场。", "开头、结尾、章节分隔。"],
+      ["渐隐镜头", "fade shot", "通过渐暗或渐亮完成柔和的场景过渡。", "抒情、结束、时间转换。"],
+      ["无缝过渡", "seamless transition", "利用运动、构图和遮挡让切换不易被察觉。", "一镜到底感、空间旅行、广告。"]
+    ]);
+    add('视频','转场与剪辑','叙事剪辑','move2',[
+      ["交错剪辑", "intercutting", "在两个或多个场景之间来回切换。", "同时发生的事件、对比、悬念。"],
+      ["平行剪辑", "parallel editing", "交替呈现两条故事线，让观众理解它们同时推进。", "追逐与逃离、两条人物线。"],
+      ["交叉剪辑", "cross-cutting", "在不同地点或人物间交叉切换，并逐步加强关联。", "冲突汇合、节奏升级。"],
+      ["蒙太奇", "montage", "用一组短镜头压缩信息、时间或情绪。", "训练、旅行、季节变化、回忆。"],
+      ["碎片化剪辑", "fragmented editing", "快速切换或打乱片段顺序，制造不完整与混乱感。", "记忆、心理冲突、实验叙事。"],
+      ["错位剪辑", "mismatched cut", "有意使用不连续或不匹配的画面挑战预期。", "梦境、悬疑、实验风格。"]
+    ]);
+    add('视频','转场与剪辑','画面组织与声画','move2',[
+      ["分屏", "split screen", "把屏幕分成多个区域，同时展示不同地点或视角。", "对比、电话双方、平行事件。"],
+      ["交替镜头", "alternating shots", "在两个主体或场景间有节奏地来回切换。", "对话、异地情侣、双向行动。"],
+      ["切入镜头", "cut-in shot", "从较宽画面切到同场景更近的局部。", "强调表情、动作细节和关键物件。"],
+      ["切出镜头", "cutaway shot", "暂时离开主动作，切到相关人物或环境。", "旁观者反应、补充信息、调节节奏。"],
+      ["匹配视线剪辑", "eyeline match", "先拍人物看向某处，再切到他所看的内容。", "建立空间关系、引导观众视线。"],
+      ["图形匹配剪辑", "graphic match", "用前后镜头相似的图形、方向或位置完成组接。", "诗意转场、视觉呼应。"],
+      ["声音桥接", "sound bridge / J-cut / L-cut", "下一场声音提前进入，或上一场声音延续到下一场。", "更自然地连接场景与时间。"]
+    ]);
+    add('视频','分镜结构','镜头功能','poju100',[
+      ["建立镜头", "establishing shot", "先用较宽景别交代时间、地点与人物关系。", "每场戏开头，让观众知道身处哪里。"],
+      ["主镜头", "master shot", "用一个较完整镜头记录整段动作或对话，作为剪辑骨架。", "对话、群戏、复杂动作。"],
+      ["发展镜头", "development shot", "承接建立镜头，推进动作、冲突或信息。", "故事中段，让人物开始行动。"],
+      ["强调镜头", "emphasis shot", "用更近景别或特殊运镜突出关键瞬间。", "重要台词、线索、情绪升级。"],
+      ["收束镜头", "closing shot", "用拉远、淡出或稳定全景结束一段叙事。", "片尾、段落结束、情绪余韵。"]
+    ]);
+    add('视频','分镜结构','对话与关系','poju100',[
+      ["正反打", "shot / reverse shot", "对话时先拍 A，再切到相反方向拍 B，形成来回关系。", "双人对话、冲突与谈判。"],
+      ["视线匹配", "eyeline match", "人物看向画外，下一镜展示其视线目标。", "让观众理解空间与注意焦点。"],
+      ["动作接续", "match on action", "同一动作跨两个镜头保持方向和阶段连续。", "开门、起身、拿物等跨镜动作。"]
+    ]);
+    add('视频','分镜结构','轴线与方向','poju100',[
+      ["方向一致", "consistent screen direction", "人物在前后镜头中保持相同运动方向，避免空间混乱。", "追逐、行走、车辆运动。"],
+      ["轴线关系", "180-degree rule / screen axis", "对话或运动两侧保持机位在同一轴线上，维持左右关系。", "双人对话、对抗与追逐。"],
+      ["越轴", "crossing the line", "镜头跨过人物关系轴，导致左右方向反转；需谨慎使用。", "有意制造混乱，或配合可见的越轴运动。"]
+    ]);
+    add('视频','分镜结构','对话与关系','poju100',[
+      ["单人近景组接", "single-shot coverage", "分别用单人中近景拍摄对话双方，再按情绪组接。", "对话、播客式交流、人物冲突。"],
+      ["三人关系镜头", "three-shot", "同框呈现三个人物，建立位置与关系。", "群戏、三角关系、家庭场景。"]
+    ]);
+    add('视频','分镜结构','景别编排','poju100',[
+      ["全景到特写", "wide-to-close shot progression", "景别逐步变近，信息与情绪逐渐集中。", "情绪升级、悬疑揭示。"],
+      ["特写到全景", "close-to-wide shot progression", "先给局部再揭示全貌，制造答案或尺度反差。", "悬念、笑料、宏大揭示。"],
+      ["一镜一场", "one scene in a continuous shot", "一个镜头完成一个场景中的主要动作，不在内部切镜。", "短生成片段、沉浸体验。"],
+      ["一镜到底", "long take / oner", "较长段落无可见剪切，镜头连续穿过动作与空间。", "空间展示、连续动作、沉浸叙事。"]
+    ]);
+    add('视频','分镜结构','叙事钩子与呼应','poju100',[
+      ["开场钩子", "opening hook shot", "第一镜先给异常、冲突或疑问，让观众想继续看。", "短视频、广告、悬疑开场。"],
+      ["伏笔镜头", "setup shot", "提前展示之后会产生作用的细节或物件。", "悬疑、喜剧回收、情节铺垫。"],
+      ["呼应镜头", "payoff shot", "对之前的伏笔、动作或构图给出回应与答案。", "高潮、反转、情绪回收。"],
+      ["首尾呼应", "circular framing / bookend shots", "结尾重复开头的构图或动作，但含义发生变化。", "完整短片、循环叙事、主题强化。"],
+      ["对比并置", "juxtaposition shots", "把意义相反或差异明显的镜头相邻排列。", "贫富、动静、宏大与微小。"]
+    ]);
+    add('视频','分镜结构','心理与节奏','poju100',[
+      ["隐喻镜头", "metaphorical shot", "用象征性画面表达看不见的 theme 或心理。", "主题表达、人物内心、诗意叙事。"],
+      ["回忆镜头", "flashback shot", "插入过去事件，补充人物背景或前因。", "解释动机、揭示往事。"],
+      ["前瞻镜头", "flashforward shot", "短暂展示未来可能发生的事件。", "悬念、预兆、非线性叙事。"],
+      ["心理镜头", "psychological shot", "用变形、色彩或非常规构图把内心状态外化。", "恐惧、混乱、幻觉。"],
+      ["节奏递进", "escalating shot rhythm", "镜头逐渐变短、运动加快或景别靠近，提升强度。", "高潮、追逐、冲突升级。"],
+      ["静场留白", "quiet beat / breathing shot", "在强情节之间保留短暂安静镜头，让情绪沉淀。", "高潮前后、人物思考、抒情。"]
+    ]);
+    add('视频','视频风格','电影质感','styles13',[
+      ["电影感", "cinematic look", "通过构图、光线、色彩和镜头运动共同形成电影叙事质感。"],
+      ["自然主义电影摄影", "naturalistic cinematography", "真实环境光、自然表演与可信材质，减少过度修饰。"]
+    ]);
+    add('视频','视频风格','动画与手绘','styles13',[
+      ["超现实自然主义", "surreal naturalistic cinematography", "用真实摄影方式呈现不可能的尺度或事件。"],
+      ["有机生物奇幻", "organic bioluminescent fantasy", "真实自然生态与透明组织、生物光、幻想生物结合。"],
+      ["暗夜荧光手绘", "dark luminous hand-painted fantasy", "深蓝夜景、青绿光带和幻想植物构成的二维手绘世界。"],
+      ["复古欧洲手绘动画", "vintage European hand-drawn animation", "雕塑式人物、哑光笔触和克制古典配色。"],
+      ["手工布偶电影", "handmade puppet film aesthetic", "真实布偶、纤维、微缩布景与接触阴影。"],
+      ["先锋二维动画", "avant-garde 2D animation", "几何剪影、平面构成、极端比例与强烈撞色。"],
+      ["梦幻繁花动画", "dreamlike floral animation", "柔润人物、精细植物与浪漫装饰性满版构图。"],
+      ["东方意境动画", "Eastern poetic animation", "以东方服装、山水留白和含蓄动作营造意境。"]
+    ]);
+    add('视频','视频风格','电影质感','styles13',[
+      ["纪录片质感", "documentary aesthetic", "自然光、现场声、手持或克制观察，让内容更像真实记录。"],
+      ["复古胶片", "vintage film aesthetic", "柔和反差、轻颗粒、漏光或略偏色的胶片视觉。"],
+      ["黑色电影", "film noir style", "低调照明、强烈阴影、雨夜和犯罪悬疑气质。"]
+    ]);
+    add('视频','视频风格','商业与内容','styles13',[
+      ["高奢广告", "luxury commercial aesthetic", "精致材质、克制配色、准确高光和缓慢产品运镜。"],
+      ["生活化Vlog", "casual lifestyle vlog style", "自然动作、日常环境、轻微手持和轻松节奏。"],
+      ["舞台感", "theatrical look", "正面调度、明确表演区与较强人工布光。"]
+    ]);
+    add('视频','视频风格','概念与科幻','styles13',[
+      ["梦境拼贴", "dream collage aesthetic", "不同材质、尺度和时空片段以非现实方式叠合。"],
+      ["未来科幻", "futuristic sci-fi cinematography", "先进科技、冷色光源、宏大空间和未来材质。"]
+    ]);
+    add('视频','视频风格','电影质感','styles13',[
+      ["诗意慢电影", "poetic slow-cinema style", "较长镜头、缓慢节奏和自然细节，让情绪逐渐浮现。"]
+    ]);
+    add('视频','视频风格','商业与内容','styles13',[
+      ["极简产品片", "minimalist product film", "少量元素、干净背景和精准产品运动。"]
+    ]);
+    add('视频','声音与节奏','环境声景','poju30',[
+      ["环境底噪", "ambient room tone", "持续存在的低强度现场声音，让空间真实而不空。"],
+      ["森林声景", "forest ambience", "鸟鸣、树叶、远处流水共同构成自然环境。"],
+      ["城市声景", "city ambience", "远处车辆、人群和建筑回声形成城市空间。"],
+      ["雨声", "rain ambience", "连续雨滴与表面敲击声，可安静也可压迫。"]
+    ]);
+    add('视频','声音与节奏','动作音效','poju30',[
+      ["脚步声", "footsteps synchronized with movement", "与步伐同步的声音，强化地面材质和人物接近感。"],
+      ["布料摩擦", "subtle fabric rustling", "动作带动衣服的轻响，增加近景真实感。"]
+    ]);
+    add('视频','声音与节奏','音乐与氛围','poju30',[
+      ["低频氛围音", "low-frequency atmospheric drone", "持续低沉声音，适合悬疑、巨大空间和不安。"],
+      ["柔和钢琴", "soft sparse piano notes", "稀疏钢琴音，适合回忆、抒情和安静段落。"],
+      ["史诗鼓点", "cinematic percussion", "有力度的鼓点推动动作、揭示和高潮。"]
+    ]);
+    add('视频','声音与节奏','动作音效','poju30',[
+      ["心跳声", "heartbeat sound", "逐渐明显的心跳可表现紧张、恐惧或期待。"]
+    ]);
+    add('视频','声音与节奏','节奏与声画关系','poju30',[
+      ["突然静音", "sudden silence", "在关键时刻抽走声音，形成反差与注意力集中。"],
+      ["声音渐强", "sound crescendo", "音量或密度逐渐提升，推动情节到高潮。"]
+    ]);
+    add('视频','声音与节奏','动作音效','poju30',[
+      ["动作同步音效", "action-synced sound effects", "声音精确对应动作节点，增强力度和节奏。"]
+    ]);
+    add('视频','声音与节奏','节奏与声画关系','poju30',[
+      ["节奏切点", "beat-matched cuts", "镜头切换跟随音乐重拍，形成清晰剪辑节奏。"]
+    ]);
+    add('视频','声音与节奏','动作音效','poju30',[
+      ["呼吸声", "audible breathing", "近距离呼吸能表现疲惫、紧张或亲密。"]
+    ]);
+    add('视频','声音与节奏','环境声景','poju30',[
+      ["空间回声", "spacious reverb", "较长反射声让空间显得空旷、巨大或神秘。"]
+    ]);
+    add('视频','声音与节奏','节奏与声画关系','poju30',[
+      ["声音先入", "J-cut / audio leads picture", "下一场声音先于画面出现，引导观众进入新场景。"],
+      ["声音延后", "L-cut / audio continues over picture", "上一场声音延续到新画面，保持情绪或语义连贯。"]
+    ]);
+    // ===== 细分扩写新词（2026-12，释义原创，来源见 分级扩写清单.md） =====
+    add('绘画','主体与场景','人物与类人主体','expand',[
+      ["宇航员", "an astronaut", "穿舱外航天服的太空探索者，头盔面罩可反射星空与舱内灯光。"],
+      ["街头音乐家", "a street musician", "在街角演奏的艺人，乐器、琴盒与路人构成生活化叙事。"],
+      ["背影人物", "a figure seen from behind", "只呈现背影的人物，隐藏表情，引导观者代入与想象。"]
+    ]);
+    add('绘画','主体与场景','幻想生物','expand',[
+      ["狮鹫", "a griffin", "鹰首狮身的守护生物，羽翼与鬃毛结合，适合纹章与史诗场景。"],
+      ["人鱼", "a mermaid", "上半身为人、下半身为鱼尾的水中生物，鳞片与湿发是刻画重点。"],
+      ["树灵", "a forest tree spirit", "由树干、藤蔓与苔藓化成的精灵，形体与植物边界模糊。"]
+    ]);
+    add('绘画','主体与场景','动物主体','expand',[
+      ["雪豹", "a snow leopard", "高山灰白斑纹猫科动物，厚尾与浅色瞳孔自带冷冽气质。"],
+      ["乌鸦", "a raven", "通体黑羽的鸟，常与神秘、预兆和哥特氛围搭配。"],
+      ["锦鲤", "koi fish", "红白斑纹的观赏鱼，适合俯视水面、涟漪与东方庭院。"]
+    ]);
+    add('绘画','主体与场景','关键物件','expand',[
+      ["古董怀表", "an antique pocket watch", "带链条的旧怀表，表盖刻痕与停摆指针暗示时间与往事。"],
+      ["神秘信件", "a mysterious letter", "火漆封口的旧信纸，适合悬念开场与叙事静物。"],
+      ["水晶球", "a crystal ball", "透明球体内可折射或浮现影像，占卜与奇幻题材的经典道具。"]
+    ]);
+    add('绘画','主体与场景','城市与街景','expand',[
+      ["霓虹街角", "a neon-lit street corner", "招牌与灯管密集的街口，湿地面反光强化夜色层次。"],
+      ["清晨市集", "an early morning market", "摊位、蒸汽与赶早人群组成的烟火气街景。"],
+      ["城市天际线", "a city skyline", "远近楼宇轮廓组成的城市剪影，适合日出日落与夜景。"]
+    ]);
+    add('绘画','主体与场景','建筑与室内空间','expand',[
+      ["灯塔", "a lighthouse", "海岸高塔与旋转光束，孤独、守望与风暴叙事的经典主体。"],
+      ["温室花房", "a glass greenhouse", "玻璃骨架内的茂密植物，透光、水汽与绿意交织。"],
+      ["阁楼", "a cozy attic", "斜顶木梁下的小空间，天窗光柱与旧物营造私密感。"]
+    ]);
+    add('绘画','主体与场景','自然风景','expand',[
+      ["雪原", "a vast snowfield", "大面积积雪的开阔地，脚印与起伏雪脊打破单调。"],
+      ["火山", "an erupting volcano", "熔岩与烟柱构成的力量型景观，红黑对比强烈。"],
+      ["梯田", "terraced fields", "沿山势层叠的田埂曲线，灌水期可反射天光。"]
+    ]);
+    add('绘画','主体与场景','幻想与概念空间','expand',[
+      ["巨树世界", "a giant world tree", "以一棵超巨树为地貌核心的世界，枝干承载村落与道路。"],
+      ["倒悬城市", "an inverted floating city", "建筑上下颠倒悬浮的城市，制造重力错位的奇观。"],
+      ["云海宫殿", "a palace above the clouds", "矗立云层之上的宫殿群，云涛代替地面承托建筑。"]
+    ]);
+    add('绘画','角色','发型与发色','expand',[
+      ["高马尾", "a high ponytail", "束起的高位马尾，利落有精神，跑动时摆动明显。"],
+      ["齐耳波波头", "a sleek bob cut", "长度齐耳的短发轮廓，边缘整齐，干练又带复古感。"],
+      ["背头油发", "slicked-back hair", "全部向后梳拢的服帖发型，露出额头，成熟正式。"],
+      ["双丸子头", "double hair buns", "头顶两侧各盘一个发髻，活泼俏皮，常见于少女角色。"],
+      ["渐变染发", "gradient dyed hair", "发根到发尾颜色渐变过渡，适合潮流与幻想设定。"],
+      ["利落寸头", "a buzz cut", "极短的贴头皮发型，突出头型与五官，硬朗直接。"]
+    ]);
+    add('绘画','角色','头饰与配件','expand',[
+      ["贝雷帽", "a beret", "软质圆扁帽，斜戴显随性，艺术家与法式风格标志。"],
+      ["流苏发簪", "a tassel hairpin", "带垂坠流苏的东方发簪，行动时轻晃，古装造型点睛。"],
+      ["金属发冠", "a metal circlet", "环额金属冠饰，精灵、王族与仪式感角色的标志。"],
+      ["圆框眼镜", "round-frame glasses", "圆形镜框，文艺复古，镜片可加反光增加细节。"],
+      ["面纱", "a sheer face veil", "遮面薄纱，若隐若现，神秘与仪式感并存。"]
+    ]);
+    add('绘画','角色','服装与廓形','expand',[
+      ["立领长衫", "a mandarin-collar robe", "立领盘扣的东方长衫，线条垂直修长，儒雅沉稳。"],
+      ["泡泡袖连衣裙", "a puff-sleeve dress", "肩部蓬起的袖型，甜美复古，强化肩线轮廓。"],
+      ["皮夹克", "a leather jacket", "硬挺皮革外套，反光与褶皱表现叛逆街头气质。"],
+      ["汉服襦裙", "hanfu ruqun", "上襦下裙的东方传统服制，广袖与裙裾自带飘逸感。"],
+      ["工装背带裤", "workwear overalls", "背带加多口袋的工装裤，朴实耐用，适合匠人与田园角色。"],
+      ["和风羽织", "a kimono haori", "和服外搭短褂，直线条廓形与纹样体现东方气质。"]
+    ]);
+    add('绘画','角色','纹样与面料','expand',[
+      ["青花瓷纹样", "blue-and-white porcelain patterns", "钴蓝缠枝纹样移植到服装或道具，东方古典识别度高。"],
+      ["云雷纹", "cloud-and-thunder motifs", "商周青铜器上的回旋几何纹，庄重古朴。"],
+      ["条纹面料", "striped fabric", "规律直条纹，海魂衫与病号服等联想随配色而变。"],
+      ["蕾丝花边", "delicate lace trim", "镂空织物花边，袖口领口的精致细节，复古浪漫。"]
+    ]);
+    add('绘画','角色','身体比例与体型','expand',[
+      ["魁梧体型", "a burly muscular build", "宽肩厚背的壮硕体格，力量型角色的基础设定。"],
+      ["娇小体型", "a petite slender build", "小骨架纤细身形，与高大角色同框形成反差。"],
+      ["宽肩窄腰", "broad shoulders and narrow waist", "倒三角轮廓，强调挺拔与力量美感。"],
+      ["九头身比例", "nine-head-tall fashion proportions", "时装画式超长腿比例，优雅夸张，适合设计稿。"]
+    ]);
+    add('绘画','角色','五官与面部特征','expand',[
+      ["剑眉", "sharp straight eyebrows", "眉形平直上扬如剑，英气果断，适合侠气与硬派角色。"],
+      ["柳叶眉", "slender willow-leaf eyebrows", "细长弯曲的柔和眉形，古典温婉，常见于东方美人。"],
+      ["浓密眉毛", "thick bushy eyebrows", "毛量厚重的眉毛，增加憨厚、粗犷或喜剧感。"],
+      ["异色瞳", "heterochromia eyes", "左右眼颜色不同，制造神秘、混血或超自然设定感。"],
+      ["琥珀色眼睛", "amber eyes", "金棕透亮的瞳色，暖光下像蜂蜜，野性与温柔兼具。"],
+      ["浓密长睫毛", "long thick eyelashes", "长而密的睫毛，闭眼与侧脸时投影明显，放大眼神情绪。"],
+      ["雀斑", "freckles", "鼻梁与脸颊的浅褐小点，增加真实、少女与阳光感。"],
+      ["酒窝", "dimples", "笑起来脸颊的小凹陷，让笑容更甜更有记忆点。"],
+      ["高颧骨", "high cheekbones", "颧骨轮廓突出，侧光下立体感强，冷峻高级。"],
+      ["泪痣", "a beauty mark under the eye", "眼下的小痣，一点细节让人物过目难忘，常带忧郁气质。"]
+    ]);
+    add('绘画','动作','脸部表情','expand',[
+      ["开怀大笑", "laughing heartily", "眉眼舒展、嘴角大幅上扬的笑，感染力强。"],
+      ["眉头紧锁", "deeply furrowed brows", "眉心挤出竖纹，表现忧虑、专注或不悦。"],
+      ["抿嘴克制", "pressed lips", "双唇抿紧，压抑情绪或下定决心的一瞬间。"],
+      ["闭眼享受", "eyes closed in contentment", "闭眼微微仰头，沉浸在阳光、音乐或美食里。"],
+      ["侧目一瞥", "a sidelong glance", "头不动眼珠斜看，试探、警惕或暗生情愫。"],
+      ["脸颊泛红", "blushing cheeks", "颧骨处晕开红晕，害羞、心动或微醺。"],
+      ["打哈欠", "yawning", "张嘴眯眼的困倦瞬间，生活化且带喜感。"],
+      ["坏笑", "a mischievous smirk", "单边嘴角上挑的笑，狡黠、恶作剧或胸有成竹。"]
+    ]);
+    add('绘画','动作','头部与视线','expand',[
+      ["低头垂目", "head bowed, eyes downcast", "头微低下眼睑下垂，谦逊、失落或沉思。"],
+      ["仰面闭眼", "face tilted up, eyes closed", "面朝上方闭眼，迎接光雨或释放情绪。"],
+      ["歪头疑惑", "head tilted in curiosity", "头侧倾配合微皱眉，好奇与不解的可爱表达。"],
+      ["目光追随", "eyes following a moving object", "头眼跟随移动物体转动，建立画外空间。"]
+    ]);
+    add('绘画','动作','手部动作','expand',[
+      ["挥手告别", "waving goodbye", "抬手左右挥动，送别或打招呼的通用手势。"],
+      ["握拳", "a clenched fist", "五指收紧成拳，决心、愤怒或加油。"],
+      ["食指指引", "pointing with the index finger", "伸出食指指向目标，引导视线与叙事方向。"],
+      ["双手合十", "palms pressed together", "双掌合拢于胸前，祈祷、感谢或恳求。"],
+      ["打响指", "snapping fingers", "拇指中指摩擦弹响，潇洒、施法或打节拍。"],
+      ["双手捧起", "cupping with both hands", "两手并拢成碗状托起小物，珍视与小心翼翼。"],
+      ["托腮", "resting chin on hand", "手掌撑住下巴，无聊、发呆或倾听的经典姿态。"],
+      ["十指相扣", "fingers interlaced", "双手或两人手指交扣，亲密与安定的细节。"]
+    ]);
+    add('绘画','动作','腿部与移动','expand',[
+      ["奔跑", "sprinting", "大步幅快速前进，摆臂与前倾身体表现速度。"],
+      ["踮脚", "standing on tiptoes", "脚跟离地脚尖支撑，够高处或悄悄靠近。"],
+      ["单膝跪地", "kneeling on one knee", "一膝着地另一腿撑起，求婚、宣誓或落地缓冲。"],
+      ["盘腿而坐", "sitting cross-legged", "双腿交盘坐地，放松、冥想或围坐聊天。"],
+      ["下蹲", "squatting down", "屈膝下沉重心，观察低处或蓄力起身。"],
+      ["踢腿", "a high kick", "腿部高踢，武术、舞蹈与动势线的强表达。"]
+    ]);
+    add('绘画','动作','全身姿态','expand',[
+      ["叉腰站立", "standing with hands on hips", "双手撑腰挺胸，自信、质问或稍息。"],
+      ["蜷缩侧卧", "curled up lying on the side", "侧躺收膝抱臂，缺乏安全感或安睡的姿态。"],
+      ["伸懒腰", "stretching with arms raised", "双臂上举身体后展，刚睡醒或久坐放松。"],
+      ["鞠躬", "bowing", "上身前倾行礼，感谢、道歉与礼仪场景。"],
+      ["张开双臂", "arms spread wide", "两臂水平展开，拥抱、迎接或释放自由。"]
+    ]);
+    add('绘画','画风与流派','经典美术流派','expand',[
+      ["达达主义", "Dadaism", "反逻辑拼贴与随机组合，故意荒诞以质疑传统审美。"],
+      ["至上主义", "Suprematism", "只用基础几何色块在白色空间中悬浮排布，纯粹抽象。"],
+      ["照相写实主义", "Photorealism", "以绘画逼近高清照片，细节锐利到近乎错觉。"]
+    ]);
+    add('绘画','画风与流派','复古未来与朋克','expand',[
+      ["原子朋克", "Atompunk", "上世纪中叶核能乐观主义未来：尾翼火箭、原子标志与铬合金。"],
+      ["磁带未来主义", "Cassette Futurism", "CRT显示器、实体按键与磁带的复古科技界面美学。"],
+      ["生物朋克", "Biopunk", "以基因工程与有机组织为科技核心的暗黑未来想象。"]
+    ]);
+    add('绘画','画风与流派','题材与世界观风格','expand',[
+      ["太空歌剧", "Space Opera", "星际舰队、异星文明与宏大冒险的科幻史诗题材。"],
+      ["神话史诗", "Mythological Epic", "神祇、英雄与宿命叙事，尺度宏大、造型庄严。"],
+      ["废土风", "Wasteland Style", "文明崩塌后的锈蚀机械、拾荒装备与沙尘世界。"]
+    ]);
+    add('绘画','画风与流派','东方传统绘画','expand',[
+      ["水墨动画", "Ink Wash Animation Style", "水墨晕染的活动画面，虚实相生，留白即空间。"],
+      ["木版年画", "Chinese New Year Woodblock Print", "民间年画的饱满构图与喜庆套色，线条粗犷有力。"],
+      ["唐卡", "Thangka Painting", "藏传佛教卷轴画，矿物重彩、金线勾勒与严密造像量度。"]
+    ]);
+    add('绘画','画风与流派','手绘插画与动画','expand',[
+      ["绘本风", "Storybook Illustration Style", "儿童绘本式柔和造型与温暖叙事感，边缘松弛。"],
+      ["扁平插画", "Flat Illustration Style", "无渐变少阴影的色块造型，几何简洁，适合科普与界面。"],
+      ["剪影动画", "Silhouette Animation Style", "纯黑剪影角色在彩色背景前表演，靠轮廓传达情绪。"]
+    ]);
+    add('绘画','画风与流派','数字与图形艺术','expand',[
+      ["生成艺术", "Generative Art", "由算法与随机参数生成的秩序与意外并存的图形。"],
+      ["三维渲染风", "3D Render Style", "柔光材质球般的立体渲染质感，圆润干净。"],
+      ["贴纸风", "Sticker Art Style", "粗白描边加投影的贴纸化处理，可爱且主体突出。"]
+    ]);
+    add('绘画','媒介与工艺','颜料与画种','expand',[
+      ["色粉画", "soft pastel painting", "干粉颜料直接揉擦上色，绒面质感与柔和过渡。"],
+      ["喷绘画", "airbrush painting", "喷枪雾化颜料，渐变平滑无笔痕，复古海报常用。"],
+      ["沙画", "sand painting", "彩沙铺撒成画，颗粒质感与流动表演性兼具。"]
+    ]);
+    add('绘画','媒介与工艺','手绘笔具','expand',[
+      ["圆珠笔涂鸦", "ballpoint pen doodle", "普通圆珠笔的细密排线，蓝黑墨色带随手涂写感。"],
+      ["软头笔刷画", "brush pen lettering art", "软头笔的粗细变化线条，介于书法与插画之间。"],
+      ["蜡笔画", "crayon drawing", "蜡质笔触厚涂留白，颗粒粗糙，天然童趣。"]
+    ]);
+    add('绘画','媒介与工艺','版画与印刷','expand',[
+      ["活字印刷", "letterpress printing", "铅字压印的凹凸痕与油墨不匀，复古纸品质感。"],
+      ["烫金工艺", "gold foil stamping", "金属箔热压出镜面金色图文，与哑光纸面对比。"],
+      ["压凸工艺", "embossed printing", "纸面压出立体浮雕图文，靠侧光才能看清的低调细节。"]
+    ]);
+    add('绘画','媒介与工艺','传统器物工艺','expand',[
+      ["竹编工艺", "bamboo weaving craft", "竹篾经纬交织的器物，孔隙与弧线自带东方手作感。"],
+      ["剪纸艺术", "Chinese paper-cut art", "红纸镂空对称纹样，边缘利落，节庆与民间叙事。"],
+      ["银饰锻造", "hand-forged silver jewelry", "锤痕与錾刻纹的银器表面，冷光里带手工温度。"]
+    ]);
+    add('绘画','媒介与工艺','织物与纸艺','expand',[
+      ["扎染", "tie-dye fabric", "捆扎防染形成的晕圈纹样，每块布都独一无二。"],
+      ["梭织挂毯", "woven tapestry", "纬线逐段织出图像的厚织物，边缘带流苏。"],
+      ["衍纸", "paper quilling", "细纸条卷曲拼贴成浮雕图案，侧看层次分明。"]
+    ]);
+    add('绘画','媒介与工艺','数字与模型','expand',[
+      ["三维打印模型", "3D-printed model", "层纹可见的打印实体，几何复杂度高，哑光树脂感。"],
+      ["滴胶工艺", "resin casting art", "透明树脂封存花朵金箔，块体通透如琥珀。"],
+      ["软陶手办", "polymer clay figurine", "软陶捏塑烘烤定型的小型人偶，指痕与亚光表面。"]
+    ]);
+    add('绘画','媒介与工艺','实验与生活创意','expand',[
+      ["光绘摄影", "light painting photography", "长曝光中用光源在空中作画，光轨悬浮于实景。"],
+      ["烟雾摄影", "smoke photography", "捕捉烟雾瞬时形态，柔曲线与半透明层次。"],
+      ["水滴摄影", "water drop high-speed photography", "高速定格水滴皇冠与碰撞瞬间，微观雕塑感。"]
+    ]);
+    add('绘画','色彩与配色','配色关系','expand',[
+      ["三色搭配", "triadic color scheme", "色环上等距三色组合，活泼而平衡。"],
+      ["分裂互补", "split-complementary scheme", "主色加互补色两侧邻色，对比强但不刺眼。"],
+      ["渐变过渡", "smooth gradient transition", "两色以上平滑过渡，适合天空、背景与光效。"]
+    ]);
+    add('绘画','色彩与配色','饱和与明度','expand',[
+      ["荧光亮色", "fluorescent bright colors", "近乎发光的超高饱和色，夜店与潮流视觉。"],
+      ["灰调浊色", "muted grayish tones", "掺灰的浑浊色，安静克制，衬托少量亮色。"],
+      ["暗黑色系", "deep dark palette", "整体压暗的深色组合，靠微弱高光塑形。"]
+    ]);
+    add('绘画','色彩与配色','风格化色系','expand',[
+      ["马卡龙色系", "macaron color palette", "奶油般甜柔的浅粉浅绿浅紫，甜品与少女感。"],
+      ["大地色系", "earth tone palette", "棕驼米褐等土壤色，自然温暖，秋冬穿搭常用。"],
+      ["宝石色系", "jewel tone palette", "祖母绿宝蓝紫水晶般浓郁通透的深色，华丽沉稳。"]
+    ]);
+    add('绘画','色彩与配色','色彩意象','expand',[
+      ["雾霾蓝", "hazy dusty blue", "带灰的浅蓝，安静疏离，莫兰迪感的具体色。"],
+      ["焦糖棕", "caramel brown", "糖浆般暖棕，食物与皮革联想，温暖复古。"],
+      ["橄榄绿", "olive green", "偏黄的军绿，工装、户外与复古制服色。"]
+    ]);
+    add('绘画','光线与明暗','光质与方向','expand',[
+      ["正面顺光", "flat front lighting", "光从观者方向打向主体，阴影少，色彩还原直接。"],
+      ["侧逆光", "side rim backlight", "光从侧后方来，勾亮轮廓又保留部分正面细节。"],
+      ["环境光", "ambient light", "场景中已存在的整体照明，决定画面基础明暗。"]
+    ]);
+    add('绘画','光线与明暗','人像布光','expand',[
+      ["蚌壳光", "clamshell lighting", "主光在正上方、补光在下方夹住面部，美妆人像常用。"],
+      ["宽光", "broad lighting", "照亮朝向镜头的半侧脸，显脸宽，亲和明亮。"],
+      ["窄光", "short lighting", "照亮背向镜头的半侧脸，显脸窄，立体显瘦。"]
+    ]);
+    add('绘画','光线与明暗','自然光场景','expand',[
+      ["正午顶晒光", "harsh midday sunlight", "正午直射硬光，影子短而黑，度假与沙漠感。"],
+      ["暮色余晖", "last glow of dusk", "日落后地平线残留的暖光带，天光将尽未尽。"],
+      ["星光", "starlight illumination", "极弱冷光来自星空，需长曝或高感才能显现。"]
+    ]);
+    add('绘画','光线与明暗','光源类型','expand',[
+      ["霓虹灯管", "glowing neon tubes", "彩色玻璃灯管自发光，在墙面地面染出色晕。"],
+      ["篝火", "crackling campfire light", "跳动的橙红点光源，人脸明暗闪烁，围坐氛围。"],
+      ["屏幕冷光", "cold screen glow", "手机或显示器映在脸上的蓝白光，深夜独处感。"]
+    ]);
+    add('绘画','光线与明暗','大气光效','expand',[
+      ["斑驳树影", "dappled light through leaves", "阳光穿过树叶洒下的碎光斑，随风轻晃。"],
+      ["光尘微粒", "dust motes in a light beam", "光柱中悬浮的尘埃亮点，让光有了形状。"],
+      ["彩虹光斑", "prismatic rainbow flares", "棱镜折射出的彩虹色光带，梦幻装饰性光效。"]
+    ]);
+    add('绘画','光线与明暗','影调与对比','expand',[
+      ["中间调", "balanced mid-tone lighting", "明暗分布均衡的灰调主导，纪实与日常的自然影调。"],
+      ["渐变晕影", "gradient vignette", "画面四周向中心渐亮或渐暗，柔和聚焦视线。"],
+      ["暗角压边", "heavy corner vignetting", "四角明显压暗如老镜头，复古并突出中心。"]
+    ]);
+    add('绘画','氛围与情绪','梦幻与诗意','expand',[
+      ["童话感", "fairytale mood", "万物有灵的温柔奇幻，色彩明快带故事感。"],
+      ["朦胧美", "hazy soft-focus mood", "如隔薄雾的柔化画面，边界模糊而情绪清晰。"],
+      ["星空遐想", "stargazing wonder", "仰望星空的出神与向往，宏大又安静。"]
+    ]);
+    add('绘画','氛围与情绪','治愈与安宁','expand',[
+      ["午后慵懒", "lazy afternoon mood", "阳光斜照无所事事的松弛，时间被拉长。"],
+      ["清晨清新", "crisp early-morning freshness", "空气透亮的清晨感，冷调里带一点暖光。"],
+      ["安全感", "a sense of safety", "被包裹被守护的踏实氛围，毯子、灯光与怀抱。"]
+    ]);
+    add('绘画','氛围与情绪','孤独与忧郁','expand',[
+      ["空寂", "empty silence", "无人的空间与静止的光，安静到听得见回声。"],
+      ["离愁", "sorrow of parting", "车站月台式的告别情绪，克制而绵长。"],
+      ["旧时光感", "old-times nostalgia", "泛黄褪色的岁月气息，物是人非的温柔伤感。"]
+    ]);
+    add('绘画','氛围与情绪','神秘与紧张','expand',[
+      ["诡谲", "eerie uncanniness", "看似正常却哪里不对的怪异感，冷汗先于理解。"],
+      ["危机四伏", "danger lurking everywhere", "平静表面下的多重威胁暗示，阴影里藏东西。"],
+      ["屏息时刻", "a breath-held moment", "事情即将发生前的静止，空气凝固。"]
+    ]);
+    add('绘画','氛围与情绪','宏大与崇高','expand',[
+      ["庄严仪式", "solemn ceremony", "对称队列与缓慢动作构成的仪式感，令人肃然。"],
+      ["敬畏感", "awe before the vast", "面对远超自身尺度之物的震撼与谦卑。"],
+      ["纪念碑感", "monumental gravitas", "如碑刻般稳定厚重的构图与质感，铭记与永恒。"]
+    ]);
+    add('绘画','氛围与情绪','趣味与幽默','expand',[
+      ["恶作剧", "playful mischief", "憋着坏的小动作与眼神，轻松捣蛋。"],
+      ["滑稽", "slapstick humor", "夸张肢体与失衡动作制造的直白笑点。"],
+      ["反差萌", "adorable contrast", "凶悍外表配可爱行为等反差制造的萌点。"]
+    ]);
+    add('绘画','构图与布局','经典构图法则','expand',[
+      ["S形构图", "S-curve composition", "河流道路呈S形穿行画面，优雅引导纵深。"],
+      ["黄金螺旋", "golden spiral composition", "按斐波那契螺旋组织元素，视线旋入焦点。"],
+      ["十字构图", "cross composition", "水平垂直主轴交叉，稳定庄严，宗教感强。"]
+    ]);
+    add('绘画','构图与布局','引导与框架','expand',[
+      ["前景遮挡", "foreground occlusion framing", "近处虚化物体半遮画面，偷窥感与层次同时成立。"],
+      ["汇聚线", "converging lines", "多条透视线汇于一点，强力锁定视觉中心。"],
+      ["视线留白", "lead room in gaze direction", "人物视线前方留出空间，画面呼吸顺畅。"]
+    ]);
+    add('绘画','构图与布局','疏密与留白','expand',[
+      ["负空间主体", "subject in negative space", "大面积空白反衬小主体，孤独或极简表达。"],
+      ["密集铺排", "dense all-over pattern", "元素均匀铺满无主次，装饰性与压迫感并存。"],
+      ["散点构图", "scattered-point composition", "多个兴趣点散布画面，视线自由游走，东方长卷感。"]
+    ]);
+    add('绘画','构图与布局','空间与层次','expand',[
+      ["前景虚化层", "blurred foreground layer", "前景大幅虚化成色块，中景主体清晰，纵深立现。"],
+      ["空气透视", "atmospheric perspective", "远处景物变淡变蓝，靠色彩衰减表达距离。"],
+      ["重叠遮挡", "overlapping depth cues", "物体前后相叠交代空间顺序，最朴素的纵深语言。"]
+    ]);
+    add('绘画','构图与布局','风格化布局','expand',[
+      ["漫画分格布局", "comic panel layout", "画面切成多格并置叙事，格缝也是构图元素。"],
+      ["海报式布局", "poster-style layout", "图文层级分明的版面构成，主体大字与装饰边框。"],
+      ["圆形徽章布局", "circular emblem layout", "元素环绕圆心的徽章式排布，对称庄重。"]
+    ]);
+    add('绘画','景别与视角','景别范围','expand',[
+      ["半身像", "waist-up portrait", "腰部以上取景，表情与手势兼顾的经典人像范围。"],
+      ["胸像", "bust portrait", "胸部以上取景，突出面部与肩颈线条。"],
+      ["环境人像", "environmental portrait", "人物较小但环境信息丰富，用空间讲述身份。"]
+    ]);
+    add('绘画','景别与视角','观看角度','expand',[
+      ["虫眼视角", "worm's-eye view", "贴地向上看，主体高耸入云，夸张压迫。"],
+      ["顶视平铺", "top-down flat lay", "正上方垂直俯拍平面摆放，整齐如图案。"],
+      ["斜俯45度", "45-degree overhead angle", "斜上方俯视，立体信息与平面秩序兼顾。"]
+    ]);
+    add('绘画','景别与视角','人物视点','expand',[
+      ["窥视视角", "peeking viewpoint", "从缝隙或遮挡后偷看，画面带前景遮罩。"],
+      ["监控视角", "security camera viewpoint", "高处广角俯视带畸变，冷静旁观的记录感。"],
+      ["第一人称双手", "first-person view of own hands", "画面下缘出现自己的双手，强代入的操作视角。"]
+    ]);
+    add('绘画','景别与视角','特殊镜头视角','expand',[
+      ["超广角畸变", "ultra-wide distortion", "边缘拉伸弯曲的夸张透视，动感与空间张力。"],
+      ["微距水滴", "macro water droplet view", "极近距离拍水滴表面折射的倒像世界。"],
+      ["全景拼接", "panoramic stitched view", "超宽画幅横扫场景，如立于山巅环视。"]
+    ]);
+    add('绘画','景别与视角','光学与曝光效果','expand',[
+      ["星芒光斑", "starburst light points", "点光源收小光圈后放射成星形，夜景装饰。"],
+      ["运动拖影", "motion blur trails", "移动物体拉出轨迹残影，速度可视化。"],
+      ["柔焦滤镜", "soft-focus filter effect", "高光晕开如蒙纱，复古人像的柔光梦感。"]
+    ]);
+    add('绘画','材质与细节','手绘痕迹','expand',[
+      ["水彩晕边", "watercolor blooming edges", "颜料在水痕边缘沉积的深色轮廓，水彩身份证。"],
+      ["铅笔草稿线", "visible pencil sketch lines", "保留起稿的浅灰辅助线，过程感与松弛感。"],
+      ["刮刀刮痕", "palette knife scrape marks", "刮刀拖拽颜料的平直棱面与飞白，厚涂肌理。"]
+    ]);
+    add('绘画','材质与细节','表面质感','expand',[
+      ["磨砂质感", "frosted matte texture", "细颗粒漫反射表面，指纹与划痕可见，低调高级。"],
+      ["釉面光泽", "glazed glossy surface", "陶瓷釉的玻璃质高光，圆润温润。"],
+      ["锈迹斑驳", "patchy rust corrosion", "橙褐锈斑侵蚀金属边缘，时间粗粝感。"]
+    ]);
+    add('绘画','材质与细节','织物与绒毛','expand',[
+      ["天鹅绒光泽", "velvet sheen", "绒面随角度变深浅的柔光，奢华复古。"],
+      ["针织纹理", "chunky knit texture", "粗毛线线圈交套的立体纹路，温暖手作。"],
+      ["纱布褶皱", "crinkled gauze folds", "轻薄织物的细碎皱褶，透光透气。"]
+    ]);
+    add('绘画','材质与细节','材质物性','expand',[
+      ["玻璃折射", "glass refraction", "透明体后景物错位变形，边缘色散彩边。"],
+      ["水珠附着", "water beads on surface", "表面张力聚成的圆润水珠，清新与湿润感。"],
+      ["风化裂纹", "weathered crack network", "干裂漆面或石面的网状细纹，岁月痕迹。"]
+    ]);
+    add('绘画','材质与细节','摄影质感与焦点','expand',[
+      ["色散彩边", "chromatic aberration fringes", "高反差边缘的红蓝错位细线，镜头缺陷美学。"],
+      ["柔光溢出", "halation glow", "高光向周围渗出的红橙光晕，胶片特征。"],
+      ["噪点颗粒", "digital noise grain", "暗部彩色噪点，低光纪实的粗粝真实。"]
+    ]);
+    add('视频','视频景别','远景系列','expand',[
+      ["极远空镜", "extreme wide empty shot", "无人物的超大场景空镜，天地为主，情绪铺垫。"],
+      ["地平线远景", "horizon-line wide shot", "地平线贯穿画面的远景，天空地面比例即情绪。"],
+      ["人物剪影远景", "tiny silhouette in vast landscape", "辽阔场景中一个小小人影，尺度对比叙事。"]
+    ]);
+    add('视频','视频景别','中近景系列','expand',[
+      ["过肩中景", "over-the-shoulder medium shot", "带前景肩膀的中景，对话空间关系清晰。"],
+      ["腰部中景", "waist-level medium shot", "取景到腰部，手势动作完整可见。"],
+      ["胸部近景", "chest-up close shot", "胸部以上，表情为主手势为辅的对话常用景别。"]
+    ]);
+    add('视频','视频景别','特写与功能镜头','expand',[
+      ["手部特写", "insert shot of hands", "只拍双手操作的特写，交代关键动作细节。"],
+      ["眼部特写", "extreme close-up of eyes", "双眼占据画面，情绪浓度最高的景别。"],
+      ["道具特写", "prop insert close-up", "关键物件的独立特写，埋线索或强调象征。"]
+    ]);
+    add('视频','镜头角度','俯仰角度','expand',[
+      ["微俯角", "slight high angle", "略高于视线的轻俯，亲切观察，弱化主体气场。"],
+      ["地面仰角", "ground-level low angle", "机位贴地仰拍，鞋底与天空同框，气势夸张。"],
+      ["垂直顶拍", "directly overhead top shot", "正上方90度俯拍，动作变成平面图案。"]
+    ]);
+    add('视频','镜头角度','视点关系','expand',[
+      ["旁观者视点", "bystander point of view", "如路人般稍远静观，客观克制。"],
+      ["尾随视点", "following stranger POV", "跟在某人身后的视线，悬念与跟踪感。"],
+      ["监控探头视点", "CCTV camera viewpoint", "固定高角广角带时间码质感，冷眼记录。"]
+    ]);
+    add('视频','镜头角度','特殊机位','expand',[
+      ["车载机位", "car-mounted camera", "固定在车体的机位，车身稳而背景飞驰。"],
+      ["顶置吊架", "overhead rig mount", "吊装于场景正上方的机位，稳定垂直俯瞰。"],
+      ["肩扛机位", "shoulder-mounted camera", "扛在肩上的呼吸感机位，纪实与战地气质。"]
+    ]);
+    add('视频','基础运镜','固定与推拉','expand',[
+      ["缓慢推近", "slow push-in", "极慢速度向主体推进，情绪逐渐加压。"],
+      ["快速拉出", "fast pull-back", "猛然拉远揭示更大环境，惊讶与释然。"],
+      ["微动固定", "subtle drift locked shot", "近似固定但带轻微漂移，静中有呼吸。"]
+    ]);
+    add('视频','基础运镜','摇镜','expand',[
+      ["斜向摇镜", "diagonal pan", "水平垂直同时摇动，斜线扫过场景。"],
+      ["跟随摇镜", "follow pan", "摇镜速度锁定移动主体，背景横向流过。"],
+      ["摇停定格", "pan and hold", "摇到目标后稳稳停住，落点即重点。"]
+    ]);
+    add('视频','基础运镜','跟拍','expand',[
+      ["背向跟拍", "following from behind", "跟在主体背后拍摄，代入其前行视角。"],
+      ["迎面跟拍", "leading backward follow", "机位在主体前方倒退拍脸，情绪直给。"],
+      ["侧贴近跟", "tight side tracking", "贴近主体侧面同速移动，亲密而紧张。"]
+    ]);
+    add('视频','基础运镜','移动与揭示','expand',[
+      ["横移揭示", "lateral reveal move", "横移让遮挡物滑出画面，新信息登场。"],
+      ["推入特写", "push-in to close-up", "由中景推成特写，一镜完成情绪聚焦。"],
+      ["拉出全景", "pull-out to wide", "由特写拉成全景，个体放回世界。"]
+    ]);
+    add('视频','进阶运镜','环绕与弧线','expand',[
+      ["螺旋环绕", "spiral orbit", "环绕同时升降，轨迹呈螺旋，华丽展示。"],
+      ["低角度环绕", "low-angle orbit", "贴地高度绕主体环拍，仰视英雄感。"],
+      ["反向半环绕", "reverse half orbit", "反方向绕半圈停在主体另一侧，关系翻转。"]
+    ]);
+    add('视频','进阶运镜','升降与航拍','expand',[
+      ["垂直升空", "vertical drone ascent", "机位原地垂直上升，场景如图纸展开。"],
+      ["穿云下降", "descending through clouds", "从云上俯冲穿过云层抵达地面，尺度骤变。"],
+      ["屋顶掠过", "rooftop flyover", "低空快速掠过屋顶群，跑酷式航拍。"]
+    ]);
+    add('视频','进阶运镜','变焦与甩镜','expand',[
+      ["缓慢滑动变焦", "slow dolly zoom", "慢速推拉反向变焦，空间不安地缓缓变形。"],
+      ["反向滑动变焦", "reverse dolly zoom", "机位后退同时焦距变长，背景压向主体。"],
+      ["甩镜跟物", "whip pan to object", "快速甩到另一物体上停住，强调因果关联。"]
+    ]);
+    add('视频','进阶运镜','旋转与滚动','expand',[
+      ["滚转旋转", "barrel roll rotation", "沿镜头光轴整圈旋转，天翻地覆。"],
+      ["缓慢倾斜", "slow dutch tilt", "画面水平线缓缓倾斜，不安渐生。"],
+      ["钟摆摆动", "pendulum swing", "画面左右往复摇摆，眩晕或醉酒视点。"]
+    ]);
+    add('视频','进阶运镜','穿梭与穿越','expand',[
+      ["锁孔穿越", "keyhole fly-through", "镜头缩小穿过钥匙孔进入另一空间，奇幻转场。"],
+      ["林间穿梭", "forest weave-through", "在树干间隙高速穿行，障碍感与速度感。"],
+      ["云层穿梭", "cloud surfing flight", "贴着云顶起伏飞行，柔软与辽阔。"]
+    ]);
+    add('视频','进阶运镜','动感与揭示','expand',[
+      ["呼吸感手持", "breathing handheld", "轻微起伏的手持晃动，安静场景的生命感。"],
+      ["急加速跟随", "sudden acceleration follow", "跟随中突然提速逼近，追逐与惊觉。"],
+      ["遮挡揭示", "occlusion reveal", "前景物移开后露出关键信息，延迟满足。"]
+    ]);
+    add('视频','焦点与镜头','变焦操作','expand',[
+      ["连续变焦", "continuous zoom", "一镜内持续改变焦距，尺度平滑过渡。"],
+      ["分段变焦", "stepped zoom", "几次干脆的变焦跳跃，复古纪录片节奏。"],
+      ["变焦锁定", "zoom lock tracking", "变焦抵消主体位移，主体大小恒定背景变形。"]
+    ]);
+    add('视频','焦点与镜头','焦点控制','expand',[
+      ["跟焦", "focus pulling", "焦点实时咬住移动主体，专业跟焦员手感。"],
+      ["焦点呼吸", "focus breathing", "对焦时视角轻微胀缩，真实镜头的物理痕迹。"],
+      ["全景深清晰", "everything-in-focus deep focus", "前后景全部锐利，信息平权，场面调度自由。"]
+    ]);
+    add('视频','焦点与镜头','焦段与画幅','expand',[
+      ["标准镜头", "standard 50mm lens", "接近人眼透视的焦段，自然平实不夸张。"],
+      ["巨幕画幅", "IMAX-style large format", "超高细节的宽巨画幅感，史诗纪录片气质。"],
+      ["竖屏画幅", "vertical 9:16 framing", "为手机竖屏设计的构图，主体纵向占位。"]
+    ]);
+    add('视频','焦点与镜头','特殊成像','expand',[
+      ["X光成像", "X-ray vision effect", "透视物体内部结构的成像效果，科幻检查感。"],
+      ["显微成像", "microscopic imaging", "细胞级放大成像，微观世界纪录片。"],
+      ["紫外荧光", "UV fluorescence imaging", "紫外光下发出荧光物质的成像，刑侦与派对感。"]
+    ]);
+    add('视频','速度与时间','快慢动作','expand',[
+      ["高速摄影", "high-speed cinematography", "极高帧率拍摄再正常播放，水花爆裂纤毫毕现。"],
+      ["逐帧慢放", "frame-by-frame slow playback", "接近逐帧的极慢播放，动作被解剖观察。"],
+      ["流光延时", "hyperlapse flow", "移动机位的延时，城市如快进河流。"]
+    ]);
+    add('视频','速度与时间','延时与长曝','expand',[
+      ["昼夜延时", "day-to-night timelapse", "从白昼到灯火的连续压缩，时间流逝可见。"],
+      ["星轨延时", "star trail timelapse", "星空旋转拉出弧线，地球自转的证据。"],
+      ["车流光轨", "traffic light trails", "长曝下车灯拉成红白光带，城市脉搏。"]
+    ]);
+    add('视频','速度与时间','变速与定格','expand',[
+      ["众人定格", "crowd freeze frame", "全场景人物瞬间凝固，只有镜头或主角在动。"],
+      ["定格环绕", "freeze-frame orbit", "时间冻结后镜头绕凝固瞬间环视。"],
+      ["循环定格", "looping freeze", "动作在冻结与恢复间循环，节奏游戏。"]
+    ]);
+    add('视频','速度与时间','时间特效','expand',[
+      ["时间循环", "time loop effect", "同一段时间反复重演，细节逐次变化。"],
+      ["平行时间", "parallel timelines", "两条时间线同屏或交叉推进，命运对照。"],
+      ["时间静止", "time stop effect", "万物悬停空中，雨滴碎玻璃凝固成雕塑。"]
+    ]);
+    add('视频','转场与剪辑','遮挡与穿越转场','expand',[
+      ["门框转场", "doorway transition", "穿过门洞即换场景，门框是天然遮罩。"],
+      ["人群转场", "crowd wipe transition", "密集人流掠过镜头完成换场，都市感。"],
+      ["手掌遮镜", "hand-over-lens transition", "手掌盖住镜头再移开已是新场景，Vlog常用。"]
+    ]);
+    add('视频','转场与剪辑','匹配转场','expand',[
+      ["构图匹配", "composition match cut", "前后镜头构图重合而内容更替，时空跳跃。"],
+      ["光效匹配", "light match cut", "相似光斑或明暗形状衔接两镜，柔和过渡。"],
+      ["轨迹匹配", "motion path match", "前后运动轨迹一致衔接，动势不断。"]
+    ]);
+    add('视频','转场与剪辑','动感转场','expand',[
+      ["缩放转场", "zoom transition", "急速推入或拉出中换场，短视频高频手法。"],
+      ["模糊转场", "blur transition", "画面糊化再清晰时已换场，梦境感。"],
+      ["抖动转场", "shake transition", "剧烈震动瞬间切场，冲击力强。"]
+    ]);
+    add('视频','转场与剪辑','基础切换','expand',[
+      ["反差切", "contrast cut", "情绪或内容强烈相反的两镜直切，制造张力。"],
+      ["同机位切", "same-angle jump cut", "机位不变主体骤变，时间跳跃或变身。"],
+      ["节奏快切", "rhythmic rapid cutting", "按节拍连续短镜头切换，音乐驱动。"]
+    ]);
+    add('视频','转场与剪辑','叙事剪辑','expand',[
+      ["闪回剪辑", "flashback cutting", "当下画面中插入过去片段，记忆涌现。"],
+      ["梦境剪辑", "dream sequence cutting", "逻辑松脱的意象连接，梦的语法。"],
+      ["对比蒙太奇", "contrast montage", "贫富动静等对立画面并置，观点自现。"]
+    ]);
+    add('视频','转场与剪辑','画面组织与声画','expand',[
+      ["三分屏", "three-way split screen", "画面纵切三块并行叙事，信息密度高。"],
+      ["画中画", "picture-in-picture", "小窗叠在大画面上，双视点同时呈现。"],
+      ["声画对位", "sound-image counterpoint", "声音与画面情绪故意相反，反讽与深意。"]
+    ]);
+    add('视频','分镜结构','镜头功能','expand',[
+      ["空镜过渡", "scenery cutaway", "无人物景物镜头隔开段落，呼吸与转场。"],
+      ["过场镜头", "bridging shot", "交代位移或时间变化的功能性短镜。"],
+      ["结尾镜头", "closing shot", "收束全片的最后一镜，情绪落点。"]
+    ]);
+    add('视频','分镜结构','对话与关系','expand',[
+      ["多人对话组接", "multi-person dialogue coverage", "三人以上对话的机位分配与切换逻辑。"],
+      ["过肩正反打", "over-shoulder shot reverse shot", "带肩正反打，对话空间最稳妥的方案。"],
+      ["沉默反应", "silent reaction shot", "不说话的听者反应镜头，情绪暗流。"]
+    ]);
+    add('视频','分镜结构','轴线与方向','expand',[
+      ["中性轴线镜头", "neutral-axis shot", "主体正面或背面机位，用于安全越轴。"],
+      ["方向引导镜头", "directional cue shot", "用视线或运动方向提示下一镜空间。"],
+      ["骑轴镜头", "on-the-axis shot", "机位压在轴线上，正反打的过渡缓冲。"]
+    ]);
+    add('视频','分镜结构','景别编排','expand',[
+      ["三级景别递进", "three-step shot progression", "远中近三步递进，经典场景进入法。"],
+      ["特写开场", "opening on a close-up", "从细节特写开场再展开世界，悬念先行。"],
+      ["全景收尾", "ending on a wide shot", "以全景结束段落，人物归位环境，余韵。"]
+    ]);
+    add('视频','分镜结构','叙事钩子与呼应','expand',[
+      ["悬念开场", "suspense cold open", "开场即抛出未解事件，抓住注意力。"],
+      ["道具伏笔", "prop foreshadowing", "提前给关键道具镜头，后文回收。"],
+      ["环形叙事", "circular narrative", "结尾回到开场场景或台词，闭环结构。"]
+    ]);
+    add('视频','分镜结构','心理与节奏','expand',[
+      ["心跳节奏", "heartbeat pacing", "剪辑点贴合心跳频率，紧张生理化。"],
+      ["主观幻觉", "subjective hallucination shot", "角色眼中扭曲变形的世界，心理外化。"],
+      ["呼吸停顿", "breathing pause beat", "密集镜头后突然留一拍静止，节奏换气。"]
+    ]);
+    add('视频','视频风格','电影质感','expand',[
+      ["大片质感", "blockbuster look", "高预算商业片的高对比锐利影像与恢弘调度。"],
+      ["文艺片质感", "art-house film look", "克制叙事与自然光，长镜头与留白。"],
+      ["黑白影像", "black-and-white cinematography", "去除色彩只留明暗，质感与情绪更纯粹。"]
+    ]);
+    add('视频','视频风格','动画与手绘','expand',[
+      ["三维卡通渲染", "stylized 3D cartoon render", "圆润造型与弹性动作的三维卡通片气质。"],
+      ["水彩动画", "watercolor animation", "水彩晕染边缘的活动画面，绘本流动感。"],
+      ["像素动画", "pixel-art animation", "低分辨率点阵的运动画面，游戏复古感。"]
+    ]);
+    add('视频','视频风格','商业与内容','expand',[
+      ["产品开箱", "product unboxing style", "拆封展示流程的桌面机位与手部特写语言。"],
+      ["口播短片", "talking-head short video", "对镜讲述的正面中近景，字幕与手势配合。"],
+      ["品牌宣传片", "brand film style", "价值观叙事加产品点睛的形象片结构。"]
+    ]);
+    add('视频','视频风格','概念与科幻','expand',[
+      ["赛博都市", "cyber cityscape style", "霓虹雨夜高密度都市的科幻影像气质。"],
+      ["太空纪实", "space documentary style", "以纪录片口吻呈现星际航行的真实感科幻。"]
+    ]);
+    add('视频','声音与节奏','环境声景','expand',[
+      ["海浪声", "ocean waves ambience", "节律性拍岸声，天然白噪音与情绪节拍。"],
+      ["咖啡馆环境声", "cafe murmur ambience", "杯碟轻碰与低语混合，温暖公共空间。"],
+      ["山谷风声", "wind through valley", "掠过空旷地形的气流声，辽阔与孤寂。"]
+    ]);
+    add('视频','声音与节奏','动作音效','expand',[
+      ["开门吱呀", "creaking door sound", "缓慢开门的摩擦声，悬念标配。"],
+      ["翻书声", "page turning sound", "纸页翻动的干脆轻响，书房与时间感。"],
+      ["键盘敲击", "keyboard typing sound", "密集按键声，工作紧张或深夜独处。"]
+    ]);
+    add('视频','声音与节奏','音乐与氛围','expand',[
+      ["弦乐绵长", "sustained string section", "长音弦乐铺底，情感缓慢累积。"],
+      ["电子脉冲", "electronic pulse beat", "规律电子节拍，科技与都市动能。"],
+      ["氛围铺底", "ambient pad texture", "无明确旋律的音色云层，托住画面情绪。"]
+    ]);
+    add('视频','声音与节奏','节奏与声画关系','expand',[
+      ["鼓点卡点", "beat-synced cutting", "剪辑点精确落在鼓点上，爽感来源。"],
+      ["声音抽空", "sound drop-out", "关键瞬间所有声音消失，只剩画面。"],
+      ["环境声收尾", "ambience-only ending", "结尾撤掉音乐只留环境声，回到现实。"]
+    ]);
+
+    // ===== 分类扩写（2026-12）：绘画新增 年代、时代、地形、地貌、天气、季节，视频新增 情感、氛围、光影、色调 =====
+    add('绘画','年代与时代','古典与中世纪','expand2',[
+      ["古埃及壁画风", "ancient Egyptian mural style", "人物侧身正眼、按横带分层排列，赭石、埃及蓝与金色平涂，装饰性强、不追求透视。", "适合神话与仪式场景，搭配「纸莎草质感、分层横带构图」。"],
+      ["古希腊瓶画", "ancient Greek vase painting", "陶瓶上的黑绘或红绘：陶土底色配黑色剪影人物，线条流畅，多描绘神话、竞技与日常。", "可指定「黑绘」或「红绘」，适合神话叙事与装饰边饰。"],
+      ["中世纪泥金手抄本", "medieval illuminated manuscript", "羊皮纸页面上的细密插图与花体首字母，金箔装饰、平面化人物，庄重而带宗教气息。", "适合童话开篇与编年史插图，搭配「泥金首字母、藤蔓边饰」。"]
+    ]);
+    add('绘画','年代与时代','近世与近代','expand2',[
+      ["维多利亚时代氛围", "Victorian era aesthetic", "19 世纪英式繁复优雅：纹样壁纸、深色木家具、蕾丝窗帘与昏黄煤气灯，华丽中略带阴郁。", "适合室内、服装造型与哥特叙事，搭配暖色低光。"],
+      ["美好年代海报", "Belle Époque poster style", "世纪之交的巴黎商业海报：流动曲线、优雅女性、平涂色块与装饰字体，乐观而华丽。", "适合复古海报与咖啡馆主题，搭配石版画质感。"],
+      ["爵士时代", "Jazz Age aesthetic", "1920 年代的纸醉金迷：流苏裙、香槟塔、几何金饰与夜总会灯光，热烈而享乐。", "适合派对与复古社交场景，搭配装饰艺术线条与暖金灯光。"]
+    ]);
+    add('绘画','年代与时代','二十世纪年代','expand2',[
+      ["1950年代美式复古", "1950s American diner aesthetic", "战后美国的乐观年代：镀铬餐车、红色卡座、奶昔与棋盘格地板，高饱和红蓝对撞。", "适合怀旧商业插画，搭配霓虹招牌与老爷车。"],
+      ["1970年代暖土复古", "1970s earthy retro aesthetic", "大地色与曲线几何：芥末黄、焦橙、牛油果绿，圆润字体与长绒地毯，松弛而温暖。", "适合海报与室内插画，搭配波浪曲线与胶片颗粒。"],
+      ["Y2K千禧风", "Y2K aesthetic", "千禧年初对数字未来的乐观想象：液态镀铬、气泡塑料、亮粉与透明电子产品，闪亮而俏皮。", "适合专辑封面与潮流视觉，搭配镀铬字与渐变光晕。"],
+      ["早期数码相机感", "early digital camera aesthetic", "千禧年初卡片机的低像素 CCD 质感：直闪硬光、过曝高光、彩色噪点与日期水印，生涩而真实。", "适合青春纪实与复古日常，搭配「机顶直闪、时间戳」。"]
+    ]);
+    add('绘画','年代与时代','东方朝代气韵','expand2',[
+      ["盛唐气象", "High Tang dynasty aesthetic", "盛唐的丰腴华贵：广袖绸缎、牡丹纹样、金碧与朱红，人物雍容、气度开阔。", "适合宫廷与上元灯夜场景，搭配飘带与金色灯光。"],
+      ["宋代雅韵", "Song dynasty refined aesthetic", "宋代文人的克制美学：淡墨、素瓷、疏枝与大片留白，安静、精确而有哲思。", "适合静物与文人场景，搭配绢本质感与大量留白。"],
+      ["民国月份牌", "1930s Shanghai calendar poster", "老上海广告月份牌：擦笔淡彩的旗袍美人、柔和肤色、装饰边框与美术字，甜润而摩登。", "适合复古广告与老上海叙事，搭配柔和擦笔质感与繁体美术字。"]
+    ]);
+    add('绘画','地形与地貌','山地与高原','expand2',[
+      ["喀斯特峰林", "karst peak forest", "石灰岩峰丛如林拔地而起，云雾缠绕山腰，青山倒映在平静江面。", "适合漓江式山水，搭配晨雾与渔筏点缀。"],
+      ["丹霞地貌", "Danxia rainbow landform", "红色砂岩丘陵带赭、橙、米色条纹，圆润山脊被水与风雕出层次。", "适合航拍视角风景，搭配低角度阳光与层叠山脊。"],
+      ["桌状山", "tepui table-top mountain", "垂直峭壁托起平坦山顶，孤立在云海与雨林之上，山顶像天空中的岛屿。", "适合探险与失落世界题材，搭配崖边坠落的瀑布。"],
+      ["黄土沟壑", "eroded loess plateau gullies", "深厚黄土被切出纵横沟壑，坡上梯田与窑洞，干燥的光线与辽远的寂静。", "适合北方叙事场景，搭配暮色与梁上一棵孤树。"]
+    ]);
+    add('绘画','地形与地貌','水域与海岸','expand2',[
+      ["峡湾", "fjord", "冰川谷地被海水灌入：幽深静水夹在高耸绿壁之间，瀑布沿崖壁垂落。", "适合北欧风风景，搭配低云与岸边一座红色小屋。"],
+      ["珊瑚礁浅滩", "coral reef shallows", "阳光穿透青绿浅海照亮珊瑚花园，白沙上水波光斑晃动，鱼群穿行。", "适合海岛与水下题材，搭配顶视航拍与浮潜者剪影。"],
+      ["海蚀柱崖", "sea stacks and sea cliffs", "海浪雕出的岩柱孤立海外，旁边高崖壁立，浪脚碎成白沫。", "适合野性海岸场景，搭配风暴光线与盘旋海鸟。"],
+      ["曲流河湾", "meandering river", "河流在平原上绕出巨大 S 形河曲，牛轭湖散落一旁，俯瞰最能读出曲线。", "适合航拍自然纪实场景，搭配落日反光与鸟瞰视角。"]
+    ]);
+    add('绘画','地形与地貌','干旱与风蚀','expand2',[
+      ["沙丘海", "rolling sand dune sea", "无尽沙丘如凝固的波浪，刀锋般的沙脊分开明暗两面，风在沙面画出细纹。", "适合史诗感沙漠场景，搭配渺小驼队与低角度金色阳光。"],
+      ["雅丹地貌", "yardang wind-eroded ridges", "干涸湖床上平行排列的风蚀土垄，像一座废弃的土城，赭黄与灰白交错。", "适合类火星与废土场景，搭配沙尘薄霾与长投影。"],
+      ["盐湖镜面", "mirror-like salt flat", "薄薄一层水覆在无垠盐壳上，大地变成完美的天空之镜，地平线消失。", "适合超现实极简场景，搭配单个人物与对称倒影。"],
+      ["戈壁砾原", "gravel gobi desert", "深色砾石铺满的荒原，稀疏旱生灌木，天空巨大、地平线泛着热浪，苍凉空旷。", "适合公路片与孤独主题，搭配笔直空路与远山。"]
+    ]);
+    add('绘画','地形与地貌','洞穴与寒区','expand2',[
+      ["溶洞钟乳石", "stalactite cavern", "地下大厅垂满钟乳石与石笋，矿物幔帘在琥珀与青绿灯光下，静水倒映一切。", "适合探险与奇幻场景，搭配探险者灯光与地下湖。"],
+      ["天坑", "giant karst sinkhole", "塌陷形成的巨型深坑，垂直坑壁爬满绿植，坑底藏着与世隔绝的森林，光柱直落。", "适合失落世界题材，搭配顶视视角与从坑底升起的飞鸟。"],
+      ["冰川舌", "flowing glacier tongue", "蓝白色冰河顺山谷而下，冰裂缝与冰碛线清晰可见，冰舌末端融水泛乳白。", "适合极地纪实场景，搭配航拍与提供尺度感的帐篷。"],
+      ["高山苔原", "alpine tundra", "林线之上的无树高地：苔藓、地衣与垫状植物，冻土花纹与散落巨砾，寒冷而安静。", "适合北境徒步场景，搭配秋日锈红色调与流动薄雾。"]
+    ]);
+    add('绘画','天气与季节','雨雪风暴','expand2',[
+      ["暴雨倾盆", "torrential downpour", "密集雨线倾斜而下，所有表面溅起水花冠，远景模糊、四处淌水。", "适合戏剧性叙事，搭配湿面反光与伞群。"],
+      ["细雨薄雾", "fine drizzle mist", "针尖般的细雨几乎看不见，却让所有边缘变软，物体表面微湿，空气银灰而安静。", "适合忧郁城市场景，搭配湿柏油路与独行路人。"],
+      ["飞雪漫天", "swirling snowfall", "大片雪花在整个画面里旋舞，世界像被白色绒毯裹住，近处雪花大而虚焦。", "适合冬季情绪场景，搭配暖窗光与深色松林。"],
+      ["雷暴闪电", "lightning thunderstorm", "枝状闪电撕开紫黑天空，云体被内部照亮，大地在冷光一闪中定格。", "适合高潮时刻，搭配剪影天际线与雨幕。"]
+    ]);
+    add('绘画','天气与季节','雾霭与风','expand2',[
+      ["晨雾", "morning ground mist", "黎明薄雾贴着田野与水面铺开，树冠浮在雾上，初阳把雾染成金色。", "适合田园开场，搭配逆光草地与远处农舍。"],
+      ["海雾漫卷", "rolling sea fog", "一堵海雾缓慢吞没海岸线，灯塔与悬崖时隐时现，湿冷而神秘。", "适合悬疑与孤独氛围，搭配低饱和青灰调与雾中灯影。"],
+      ["沙尘暴", "approaching sandstorm", "琥珀色尘墙拔地推进，太阳暗成铜盘，一切都被染成赭黄。", "适合末日感场景，搭配渺小奔逃人影与被压弯的棕榈。"],
+      ["疾风劲草", "gale-bent trees", "树与草全部朝同一方向倾伏，落叶花瓣在空中拉出流线，让看不见的风现形。", "适合高原与风暴将至场景，搭配流云与起伏麦浪。"]
+    ]);
+    add('绘画','天气与季节','四季意象','expand2',[
+      ["樱吹雪", "falling cherry blossom petals", "风把满开樱花的花瓣成片卷起，如粉色雪片掠过小径与水面。", "适合春日与离别场景，搭配水面落花与柔和阴天光。"],
+      ["盛夏暑气", "shimmering summer heat haze", "滚热地面上方空气可见地扭动，高光晒得发白，浓绿树荫与短硬影子对比。", "适合仲夏记忆场景，搭配柏油路反光与冰饮凝珠。"],
+      ["深秋枫径", "path covered in autumn maple leaves", "小径铺满红金枫叶，仍有叶片旋落，低暖阳光穿过渐秃的枝桠。", "适合秋日漫步场景，搭配长投影与路边停靠的自行车。"],
+      ["初雪压枝", "first snow on branches", "入冬第一场薄雪勾出每根枝条与电线，深色树干衬着白，天还阴着、雪意未尽。", "适合安静的冬日开篇，搭配一簇红果与飘落雪片。"]
+    ]);
+    add('视频','情感与氛围','温暖与治愈','expand2',[
+      ["治愈慢节奏", "heartwarming slow pacing", "镜头更长更松，运镜轻缓、光线温暖，让日常小事有呼吸感，看的人被安抚。", "适合生活 Vlog 与治愈短片，搭配柔和钢琴与暖调。"],
+      ["烟火生活气", "slice-of-life warmth", "食物的热气、略显凌乱却真实的房间、家人间的小动作，不修饰的亲密感。", "适合美食与家庭内容，搭配手持镜头与厨房环境声。"],
+      ["童真奇趣", "childlike wonder tone", "机位降到孩子身高，睁大眼睛的特写与高饱和道具，世界被拍成一场大发现。", "适合亲子与玩具内容，搭配俏皮音乐与上摇揭示。"]
+    ]);
+    add('视频','情感与氛围','紧张与惊悚','expand2',[
+      ["悬疑氛围", "suspenseful atmosphere", "缓慢推向半明半暗的空间，沉默被拉长，细节隐隐不对劲，让观众不断扫视画面。", "适合悬疑开场，搭配低频铺底与大量负空间。"],
+      ["压迫窒息感", "oppressive dread", "紧凑取景让天花板与门框挤压人物，低照度加缓慢声场，紧张始终得不到释放。", "适合惊悚对峙戏，搭配低调照明与浅景深。"],
+      ["惊吓节奏", "jump-scare timing", "长时间安静铺垫、镜头游离，在观众放松的一瞬突然剪切或声音尖峰，释放积压的紧张。", "适合恐怖短片，一段只用一次，避免疲劳。"]
+    ]);
+    add('视频','情感与氛围','孤独与忧郁','expand2',[
+      ["孤独空景", "lonely empty framing", "小小的人物被留在巨大空旷的画框里，长固定镜头加低饱和色调，距离感扑面而来。", "适合情绪独白，搭配大远景与风声环境音。"],
+      ["忧郁蓝调", "melancholic blue grade", "冷调低饱和的蓝绿调色，阴天柔光与缓慢叠化，悲伤由颜色而不是表演传达。", "适合回忆与失去主题，搭配玻璃雨痕与稀疏钢琴。"],
+      ["怀旧暖褪", "nostalgic faded warmth", "褪色的暖调、轻颗粒与柔光溢出，边角微微压暗，画面像一段被记住的夏天。", "适合闪回段落，搭配超8毫米抖动感与旧照片插入。"]
+    ]);
+    add('视频','情感与氛围','燃与史诗','expand2',[
+      ["热血高燃", "adrenaline-charged intensity", "变速冲向冲击帧，剪辑咬住鼓点，鼓声层层抬升，势能一路不掉。", "适合运动与动作混剪，搭配甩镜与高对比调色。"],
+      ["史诗恢弘", "epic grandeur", "航拍掠过辽阔大地，英雄式缓推与整段管弦渐强，尺度大到衬小人物。", "适合预告片与品牌大片，搭配黄金时刻与变形宽银幕。"],
+      ["胜利释放", "triumphant emotional release", "先用静默把紧张压住，在获胜一瞬慢动作、光线与声音同时绽放。", "适合逆转与夺冠结尾，搭配人群定格转慢放与大调渐强。"]
+    ]);
+    add('视频','情感与氛围','浪漫与趣味','expand2',[
+      ["心动瞬间", "heart-flutter moment", "在眼睛或手上停留的近景，时间悄悄变慢，背景化成散景，音乐随之放轻。", "适合恋爱向短片，搭配移焦与柔和逆光。"],
+      ["暧昧张力", "slow-burn romantic tension", "双人镜头里带着张力的距离，视线总是差一点相遇，停顿多留半拍，情绪全靠调度。", "适合关系向剧情，搭配浅景深与安静室内底噪。"],
+      ["黑色幽默调性", "dark humor tone", "一本正经的固定机位拍荒诞事件，欢快音乐配残酷画面，反差全程不点破。", "适合讽刺与反转结尾，搭配突变硬切与对称构图。"]
+    ]);
+    add('视频','光影与色调','经典调色','expand2',[
+      ["青橙色调", "teal and orange grade", "阴影推向青蓝、肤色保持暖橙，主流大片的互补色反差，让人物从背景里跳出来。", "适合旅拍与电影感短片，注意别让肤色过饱和。"],
+      ["漂白跳过", "bleach bypass look", "高对比、低饱和的银灰影像，黑位压得很深，粗粝冷峻，像跳过漂白工序的胶片。", "适合战争、犯罪与硬核剧情，搭配硬光与颗粒。"],
+      ["日拍夜", "day-for-night shooting", "白天素材调成可信的夜晚：欠曝冷蓝、天空压暗、月光式轮廓光提供动机。", "适合低成本夜戏，注意控制天空与高光不穿帮。"],
+      ["棕褐怀旧", "sepia-toned footage", "暖棕单色配柔和暗角与轻微闪烁，一眼读作档案影像或旧时光。", "适合历史与闪回插入，搭配放映机闪烁与灰尘划痕。"]
+    ]);
+    add('视频','光影与色调','自然与实用光','expand2',[
+      ["黄金时刻拍摄", "golden-hour shooting", "抓住日落前最后一小时暖光：长投影、发光轮廓与蜜色薄霾笼罩一切。", "适合人像与情绪结尾，拍摄窗口约在日落前四十分钟内。"],
+      ["蓝调时刻拍摄", "blue-hour shooting", "日落后深蓝色天光窗口：环境天光与暖色实用灯平衡，安静而电影化。", "适合城市过渡段，搭配湿街道与窗灯。"],
+      ["实用光源照明", "practical-lit scene", "只用画面里看得见的台灯、屏幕与蜡烛照明，光有出处、暗部衰减真实。", "适合亲密夜戏室内，搭配低调调色与浅景深。"],
+      ["云隙光柱", "god rays through haze", "阳光穿过云隙或窗户在薄霾中形成可见光柱，光束缓慢移动，空间自带神圣感。", "适合揭示与敬畏时刻，搭配上摇与光尘微粒。"]
+    ]);
+    add('视频','光影与色调','影调与反差','expand2',[
+      ["高调明快", "high-key video lighting", "画面明亮均匀、阴影极少、白色通透，乐观干净。", "适合产品与生活方式内容，搭配柔光扩散与粉彩置景。"],
+      ["低调暗黑", "low-key video lighting", "画面大面积是阴影，只留几处刻意的光池，面孔半显半藏，情绪厚重而隐秘。", "适合惊悚与黑色电影对话，搭配单一光源与缓推。"],
+      ["硬光影戏", "hard-light shadow play", "单一硬光投出锐利图形阴影——百叶窗、栏杆、树枝——并让影子在人物身上移动。", "适合风格化剧情，搭配百叶窗影与固定机位。"],
+      ["柔光漫射", "soft diffused daylight", "阴天或反弹的日光无阴影地包裹主体，反差温和、肤色诚实。", "适合纪实访谈，搭配北向窗光与低饱和调色。"]
+    ]);
+
+
+    // ===== 分类拆分：去掉「与」，每个概念独立成类（词条顺序与 ID 不变） =====
+    const SUB_SPLIT={'绘画|主体与场景|人物与类人主体':['主体','人物'],'绘画|主体与场景|幻想生物':['主体','幻想生物'],'绘画|主体与场景|动物主体':['主体','动物主体'],'绘画|主体与场景|关键物件':['主体','关键物件'],'绘画|主体与场景|建筑与室内空间':['场景','建筑'],'绘画|主体与场景|城市与街景':['场景','街景'],'绘画|主体与场景|自然风景':['场景','自然风景'],'绘画|主体与场景|幻想与概念空间':['场景','幻想空间'],'绘画|角色|发型与发色':['角色','发型'],'绘画|角色|头饰与配件':['角色','头饰'],'绘画|角色|服装与廓形':['角色','服装'],'绘画|角色|纹样与面料':['角色','纹样'],'绘画|角色|身体比例与体型':['角色','身体比例'],'绘画|角色|五官与面部特征':['角色','五官'],'绘画|动作|腿部与移动':['动作','腿部'],'绘画|动作|头部与视线':['动作','头部'],'绘画|动作|手部动作':['动作','手部动作'],'绘画|动作|全身姿态':['动作','全身姿态'],'绘画|动作|脸部表情':['动作','脸部表情'],'绘画|画风与流派|经典美术流派':['流派','经典美术流派'],'绘画|画风与流派|复古未来与朋克':['画风','朋克'],'绘画|画风与流派|题材与世界观风格':['画风','题材风格'],'绘画|画风与流派|东方传统绘画':['流派','东方传统绘画'],'绘画|画风与流派|手绘插画与动画':['画风','手绘插画'],'绘画|画风与流派|数字与图形艺术':['画风','数字艺术'],'绘画|媒介与工艺|颜料与画种':['媒介','画种'],'绘画|媒介与工艺|手绘笔具':['媒介','手绘笔具'],'绘画|媒介与工艺|版画与印刷':['工艺','版画'],'绘画|媒介与工艺|传统器物工艺':['工艺','传统器物工艺'],'绘画|媒介与工艺|织物与纸艺':['工艺','织物'],'绘画|媒介与工艺|数字与模型':['工艺','模型'],'绘画|媒介与工艺|实验与生活创意':['工艺','实验艺术'],'绘画|色彩与配色|配色关系':['配色','配色关系'],'绘画|色彩与配色|饱和与明度':['色彩','饱和'],'绘画|色彩与配色|风格化色系':['色彩','风格化色系'],'绘画|色彩与配色|色彩意象':['色彩','色彩意象'],'绘画|光线与明暗|自然光场景':['光线','自然光场景'],'绘画|光线与明暗|光质与方向':['光线','方向'],'绘画|光线与明暗|人像布光':['光线','人像布光'],'绘画|光线与明暗|大气光效':['光线','大气光效'],'绘画|光线与明暗|光源类型':['光线','光源类型'],'绘画|光线与明暗|影调与对比':['明暗','影调'],'绘画|氛围与情绪|梦幻与诗意':['氛围','梦幻'],'绘画|氛围与情绪|治愈与安宁':['氛围','安宁'],'绘画|氛围与情绪|孤独与忧郁':['情绪','孤独'],'绘画|氛围与情绪|神秘与紧张':['情绪','紧张'],'绘画|氛围与情绪|宏大与崇高':['情绪','崇高'],'绘画|氛围与情绪|趣味与幽默':['情绪','幽默'],'绘画|构图与布局|经典构图法则':['构图','经典构图法则'],'绘画|构图与布局|引导与框架':['构图','引导'],'绘画|构图与布局|疏密与留白':['布局','疏密'],'绘画|构图与布局|空间与层次':['布局','空间'],'绘画|构图与布局|风格化布局':['布局','风格化布局'],'绘画|景别与视角|景别范围':['景别','景别范围'],'绘画|景别与视角|观看角度':['视角','观看角度'],'绘画|景别与视角|特殊镜头视角':['视角','特殊镜头视角'],'绘画|景别与视角|人物视点':['视角','人物视点'],'绘画|景别与视角|光学与曝光效果':['视角','光学效果'],'绘画|材质与细节|手绘痕迹':['细节','手绘痕迹'],'绘画|材质与细节|表面质感':['材质','表面质感'],'绘画|材质与细节|织物与绒毛':['材质','织物'],'绘画|材质与细节|材质物性':['材质','材质物性'],'绘画|材质与细节|摄影质感与焦点':['细节','摄影质感'],'绘画|年代与时代|古典与中世纪':['时代','古典'],'绘画|年代与时代|近世与近代':['时代','近代'],'绘画|年代与时代|二十世纪年代':['年代','二十世纪年代'],'绘画|年代与时代|东方朝代气韵':['时代','东方朝代气韵'],'绘画|地形与地貌|山地与高原':['地形','山地'],'绘画|地形与地貌|水域与海岸':['地形','水域'],'绘画|地形与地貌|干旱与风蚀':['地貌','荒漠'],'绘画|地形与地貌|洞穴与寒区':['地貌','岩溶'],'绘画|天气与季节|雨雪风暴':['天气','雨雪'],'绘画|天气与季节|雾霭与风':['天气','雾霭'],'绘画|天气与季节|四季意象':['季节','四季意象'],'视频|视频景别|远景系列':['视频景别','远景系列'],'视频|视频景别|中近景系列':['视频景别','中近景系列'],'视频|视频景别|特写与功能镜头':['视频景别','特写'],'视频|镜头角度|俯仰角度':['镜头角度','俯仰角度'],'视频|镜头角度|视点关系':['镜头角度','视点关系'],'视频|镜头角度|特殊机位':['镜头角度','特殊机位'],'视频|基础运镜|固定与推拉':['基础运镜','推拉'],'视频|基础运镜|摇镜':['基础运镜','摇镜'],'视频|基础运镜|跟拍':['基础运镜','跟拍'],'视频|基础运镜|移动与揭示':['基础运镜','移动'],'视频|进阶运镜|环绕与弧线':['进阶运镜','环绕'],'视频|进阶运镜|升降与航拍':['进阶运镜','航拍'],'视频|进阶运镜|变焦与甩镜':['进阶运镜','变焦'],'视频|进阶运镜|旋转与滚动':['进阶运镜','旋转'],'视频|进阶运镜|穿梭与穿越':['进阶运镜','穿梭'],'视频|进阶运镜|动感与揭示':['进阶运镜','动感'],'视频|焦点与镜头|变焦操作':['镜头','变焦操作'],'视频|焦点与镜头|焦点控制':['焦点','焦点控制'],'视频|焦点与镜头|焦段与画幅':['镜头','焦段'],'视频|焦点与镜头|特殊成像':['镜头','特殊成像'],'视频|速度与时间|快慢动作':['速度','快慢动作'],'视频|速度与时间|延时与长曝':['时间','延时'],'视频|速度与时间|变速与定格':['速度','变速'],'视频|速度与时间|时间特效':['时间','时间特效'],'视频|转场与剪辑|遮挡与穿越转场':['转场','遮挡转场'],'视频|转场与剪辑|匹配转场':['转场','匹配转场'],'视频|转场与剪辑|动感转场':['转场','动感转场'],'视频|转场与剪辑|基础切换':['剪辑','基础切换'],'视频|转场与剪辑|叙事剪辑':['剪辑','叙事剪辑'],'视频|转场与剪辑|画面组织与声画':['剪辑','画面组织'],'视频|分镜结构|镜头功能':['分镜结构','镜头功能'],'视频|分镜结构|对话与关系':['分镜结构','对话'],'视频|分镜结构|轴线与方向':['分镜结构','轴线'],'视频|分镜结构|景别编排':['分镜结构','景别编排'],'视频|分镜结构|叙事钩子与呼应':['分镜结构','叙事钩子'],'视频|分镜结构|心理与节奏':['分镜结构','心理'],'视频|视频风格|电影质感':['视频风格','电影质感'],'视频|视频风格|动画与手绘':['视频风格','动画'],'视频|视频风格|商业与内容':['视频风格','商业'],'视频|视频风格|概念与科幻':['视频风格','科幻'],'视频|声音与节奏|环境声景':['声音','环境声景'],'视频|声音与节奏|动作音效':['声音','动作音效'],'视频|声音与节奏|音乐与氛围':['声音','音乐'],'视频|声音与节奏|节奏与声画关系':['节奏','声画关系'],'视频|情感与氛围|温暖与治愈':['情感','温情'],'视频|情感与氛围|紧张与惊悚':['氛围','悬疑'],'视频|情感与氛围|孤独与忧郁':['情感','孤独'],'视频|情感与氛围|燃与史诗':['情感','高燃'],'视频|情感与氛围|浪漫与趣味':['情感','浪漫'],'视频|光影与色调|经典调色':['色调','经典调色'],'视频|光影与色调|自然与实用光':['光影','自然光'],'视频|光影与色调|影调与反差':['光影','影调']};
+    const TERM_SPLIT={'绘画|机器人':['主体','类人主体'],'绘画|赛博格':['主体','类人主体'],'绘画|窗边咖啡馆':['场景','室内空间'],'绘画|复古书房':['场景','室内空间'],'绘画|阁楼':['场景','室内空间'],'绘画|未来城市':['场景','城市'],'绘画|城市天际线':['场景','城市'],'绘画|外太空':['场景','概念空间'],'绘画|废墟':['场景','概念空间'],'绘画|微缩世界':['场景','概念空间'],'绘画|银色长发':['角色','发色'],'绘画|渐变染发':['角色','发色'],'绘画|圆框眼镜':['角色','配件'],'绘画|面纱':['角色','配件'],'绘画|宽松大廓形服装':['角色','廓形'],'绘画|半透明薄纱':['角色','面料'],'绘画|条纹面料':['角色','面料'],'绘画|蕾丝花边':['角色','面料'],'绘画|魁梧体型':['角色','体型'],'绘画|娇小体型':['角色','体型'],'绘画|宽肩窄腰':['角色','体型'],'绘画|雀斑':['角色','面部特征'],'绘画|酒窝':['角色','面部特征'],'绘画|高颧骨':['角色','面部特征'],'绘画|泪痣':['角色','面部特征'],'绘画|缓慢行走':['动作','移动'],'绘画|腾空跃起':['动作','移动'],'绘画|奔跑':['动作','移动'],'绘画|回头凝视':['动作','视线'],'绘画|目光追随':['动作','视线'],'绘画|蒸汽波':['画风','复古未来'],'绘画|合成波':['画风','复古未来'],'绘画|磁带未来主义':['画风','复古未来'],'绘画|黑暗奇幻':['画风','世界观风格'],'绘画|克苏鲁风':['画风','世界观风格'],'绘画|太空歌剧':['画风','世界观风格'],'绘画|神话史诗':['画风','世界观风格'],'绘画|废土风':['画风','世界观风格'],'绘画|复古赛璐璐动画':['画风','动画'],'绘画|羊毛毡定格动画':['画风','动画'],'绘画|黏土定格动画':['画风','动画'],'绘画|剪纸拼贴动画':['画风','动画'],'绘画|东方清透三维':['画风','动画'],'绘画|Q版动漫':['画风','动画'],'绘画|剪影动画':['画风','动画'],'绘画|涂鸦艺术':['画风','图形艺术'],'绘画|ASCII 字符画':['画风','图形艺术'],'绘画|欺视画法':['画风','图形艺术'],'绘画|多巴胺艺术':['画风','图形艺术'],'绘画|极简直笔画':['画风','图形艺术'],'绘画|贴纸风':['画风','图形艺术'],'绘画|活字印刷':['工艺','印刷'],'绘画|烫金工艺':['工艺','印刷'],'绘画|压凸工艺':['工艺','印刷'],'绘画|折纸':['工艺','纸艺'],'绘画|纸雕':['工艺','纸艺'],'绘画|拼贴':['工艺','纸艺'],'绘画|衍纸':['工艺','纸艺'],'绘画|数字绘画':['媒介','数字绘画'],'绘画|矢量插画':['媒介','数字绘画'],'绘画|着色线稿':['媒介','数字绘画'],'绘画|拿铁拉花':['工艺','生活创意'],'绘画|水文测绘风':['工艺','生活创意'],'绘画|高明度低饱和':['色彩','明度'],'绘画|暗黑色系':['色彩','明度'],'绘画|柔和光':['光线','光质'],'绘画|硬光':['光线','光质'],'绘画|漫射光':['光线','光质'],'绘画|环境光':['光线','光质'],'绘画|强烈明暗对比':['明暗','对比'],'绘画|渐变晕影':['明暗','对比'],'绘画|暗角压边':['明暗','对比'],'绘画|诗意':['氛围','诗意'],'绘画|星空遐想':['氛围','诗意'],'绘画|浪漫':['情绪','治愈'],'绘画|治愈':['情绪','治愈'],'绘画|温暖':['情绪','治愈'],'绘画|安全感':['情绪','治愈'],'绘画|怀旧':['情绪','忧郁'],'绘画|忧郁':['情绪','忧郁'],'绘画|空寂':['氛围','安宁'],'绘画|旧时光感':['氛围','安宁'],'绘画|神秘':['氛围','神秘'],'绘画|诡谲':['氛围','神秘'],'绘画|庄严仪式':['氛围','宏大'],'绘画|纪念碑感':['氛围','宏大'],'绘画|童趣':['情绪','趣味'],'绘画|恶作剧':['情绪','趣味'],'绘画|反差萌':['情绪','趣味'],'绘画|框架式构图':['构图','框架'],'绘画|前景遮挡':['构图','框架'],'绘画|留白':['布局','留白'],'绘画|负空间主体':['布局','留白'],'绘画|前景虚化层':['布局','层次'],'绘画|重叠遮挡':['布局','层次'],'绘画|长曝光':['视角','曝光效果'],'绘画|运动拖影':['视角','曝光效果'],'绘画|蓬松':['材质','绒毛'],'绘画|细密绒毛':['材质','绒毛'],'绘画|浅景深':['细节','焦点'],'绘画|深焦':['细节','焦点'],'绘画|失焦':['细节','焦点'],'绘画|清晰焦点':['细节','焦点'],'绘画|中世纪泥金手抄本':['时代','中世纪'],'绘画|喀斯特峰林':['地貌','岩溶'],'绘画|丹霞地貌':['地貌','侵蚀'],'绘画|黄土沟壑':['地貌','侵蚀'],'绘画|珊瑚礁浅滩':['地形','海岸'],'绘画|海蚀柱崖':['地形','海岸'],'绘画|雅丹地貌':['地貌','侵蚀'],'绘画|冰川舌':['地形','山地'],'绘画|高山苔原':['地形','山地'],'绘画|雷暴闪电':['天气','风暴'],'绘画|沙尘暴':['天气','风'],'绘画|疾风劲草':['天气','风'],'视频|插入镜头':['视频景别','功能镜头'],'视频|反应镜头':['视频景别','功能镜头'],'视频|固定镜头':['基础运镜','固定'],'视频|微动固定':['基础运镜','固定'],'视频|静止揭示':['基础运镜','揭示'],'视频|横移揭示':['基础运镜','揭示'],'视频|弧线运镜':['进阶运镜','弧线'],'视频|螺旋环绕':['进阶运镜','弧线'],'视频|升降镜头':['进阶运镜','升降'],'视频|摇臂镜头':['进阶运镜','升降'],'视频|快速甩镜':['进阶运镜','甩镜'],'视频|高速甩镜':['进阶运镜','甩镜'],'视频|甩镜跟物':['进阶运镜','甩镜'],'视频|顺时针滚动':['进阶运镜','滚动'],'视频|逆时针滚动':['进阶运镜','滚动'],'视频|钟摆摆动':['进阶运镜','滚动'],'视频|破窗穿越':['进阶运镜','穿越'],'视频|水面入水':['进阶运镜','穿越'],'视频|穿透镜头':['进阶运镜','穿越'],'视频|锁孔穿越':['进阶运镜','穿越'],'视频|揭示镜头':['进阶运镜','揭示'],'视频|遮挡揭示':['进阶运镜','揭示'],'视频|巨幕画幅':['镜头','画幅'],'视频|竖屏画幅':['镜头','画幅'],'视频|长曝光拖影':['时间','长曝'],'视频|车流光轨':['时间','长曝'],'视频|定格画面':['速度','定格'],'视频|众人定格':['速度','定格'],'视频|定格环绕':['速度','定格'],'视频|循环定格':['速度','定格'],'视频|穿越转场':['转场','穿越转场'],'视频|声音桥接':['剪辑','声画'],'视频|声画对位':['剪辑','声画'],'视频|视线匹配':['分镜结构','关系'],'视频|动作接续':['分镜结构','关系'],'视频|三人关系镜头':['分镜结构','关系'],'视频|沉默反应':['分镜结构','关系'],'视频|方向一致':['分镜结构','方向'],'视频|方向引导镜头':['分镜结构','方向'],'视频|呼应镜头':['分镜结构','呼应'],'视频|首尾呼应':['分镜结构','呼应'],'视频|对比并置':['分镜结构','呼应'],'视频|环形叙事':['分镜结构','呼应'],'视频|节奏递进':['分镜结构','节奏'],'视频|静场留白':['分镜结构','节奏'],'视频|心跳节奏':['分镜结构','节奏'],'视频|呼吸停顿':['分镜结构','节奏'],'视频|暗夜荧光手绘':['视频风格','手绘'],'视频|手工布偶电影':['视频风格','手绘'],'视频|生活化Vlog':['视频风格','内容'],'视频|口播短片':['视频风格','内容'],'视频|舞台感':['视频风格','内容'],'视频|梦境拼贴':['视频风格','概念'],'视频|低频氛围音':['声音','氛围音'],'视频|氛围铺底':['声音','氛围音'],'视频|突然静音':['节奏','静默'],'视频|声音抽空':['节奏','静默'],'视频|环境声收尾':['节奏','静默'],'视频|黑色幽默调性':['情感','趣味'],'视频|实用光源照明':['光影','实用光'],'视频|硬光影戏':['光影','反差']};
+    TERMS.forEach(t=>{const m=TERM_SPLIT[t.domain+'|'+t.zh]||SUB_SPLIT[t.domain+'|'+t.cat+'|'+t.sub];if(m){t.cat=m[0];t.sub=m[1];}});
+
+    const state={route:'home',domain:'全部',cat:'全部',sub:'全部',query:'',beginner:false,favoriteOnly:false,sort:'default',lang:'en',selected:[],favorites:new Set(),builderExample:0};
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const sourceOf=id=>SOURCES.find(s=>s.id===id);
+    const catsFor=domain=>[...new Set(TERMS.filter(t=>domain==='全部'||t.domain===domain).map(t=>t.cat))];
+    const subsFor=(domain,cat)=>[...new Set(TERMS.filter(t=>(domain==='全部'||t.domain===domain)&&t.cat===cat).map(t=>t.sub))];
+    function loadLocal(){try{state.favorites=new Set(JSON.parse(localStorage.getItem('frame-favorites')||'[]'));state.selected=JSON.parse(localStorage.getItem('frame-selected')||'[]').filter(id=>TERMS.some(t=>t.id===id));}catch(e){state.favorites=new Set();state.selected=[];}}
+    function saveLocal(){try{localStorage.setItem('frame-favorites',JSON.stringify([...state.favorites]));localStorage.setItem('frame-selected',JSON.stringify(state.selected));}catch(e){}}
+    function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2100);}
+    function icon(id){return `<svg><use href="#i-${id}"/></svg>`;}
+    function route(name){if(!['home','library','favorites','guide'].includes(name))name='home';state.route=name;location.hash=name;$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));$$('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.route===name));$('#libraryGroup').classList.toggle('expanded',name==='library');document.body.classList.remove('mobile-menu-open');if(name==='library')renderLibrary();if(name==='favorites')renderFavorites();window.scrollTo({top:0,behavior:'smooth'});}
+    function openLibrary({domain=state.domain,cat='全部',sub='全部',query=''}={}){state.domain=domain;state.cat=cat;state.sub=sub;state.query=query;state.favoriteOnly=false;$('#globalSearch').value=query;route('library');}
+    function filteredTerms(){let q=state.query.trim().toLowerCase();let list=TERMS.filter(t=>(state.domain==='全部'||t.domain===state.domain)&&(state.cat==='全部'||t.cat===state.cat)&&(state.sub==='全部'||t.sub===state.sub)&&(!state.beginner||t.beginner)&&(!state.favoriteOnly||state.favorites.has(t.id)));if(q)list=list.filter(t=>[t.zh,t.en,t.def,t.use,t.cat,t.sub,t.domain].join(' ').toLowerCase().includes(q));if(state.sort==='zh')list.sort((a,b)=>a.zh.localeCompare(b.zh,'zh-CN'));if(state.sort==='en')list.sort((a,b)=>a.en.localeCompare(b.en));return list;}
+    function termCard(t){const fav=state.favorites.has(t.id),added=state.selected.includes(t.id);return `<article class="term-card"><div class="term-top"><span class="domain-pill ${t.domain==='视频'?'video':''}">${t.domain}</span><span class="cat-pill">${esc(t.cat)}</span><span class="cat-pill sub-pill">${esc(t.sub)}</span></div><button class="add-btn ${added?'added':''}" data-add="${t.id}" aria-label="${added?'已加入':'加入'}提示词工坊：${esc(t.zh)}" title="${added?'已加入提示词工坊':'加入提示词工坊'}">${icon(added?'arrow':'plus')}</button><button class="fav-btn ${fav?'active':''}" data-fav="${t.id}" aria-label="${fav?'取消收藏':'收藏'} ${esc(t.zh)}">${icon('star')}</button><h3 data-open="${t.id}">${esc(t.zh)}</h3><div class="term-en">${esc(t.en)}</div><p class="term-def">${esc(t.def)}</p></article>`;}
+    function renderCategoryChips(){const cats=catsFor(state.domain);if(state.cat!=='全部'&&!cats.includes(state.cat))state.cat='全部';$('#categoryChips').innerHTML=['全部',...cats].map(c=>`<button class="chip ${state.cat===c?'active':''}" data-cat="${esc(c)}">${esc(c)}<span class="n">${c==='全部'?TERMS.filter(t=>state.domain==='全部'||t.domain===state.domain).length:TERMS.filter(t=>(state.domain==='全部'||t.domain===state.domain)&&t.cat===c).length}</span></button>`).join('');const subRow=$('#subFilterRow');if(state.cat==='全部'){state.sub='全部';subRow.hidden=true;}else{const subs=subsFor(state.domain,state.cat);if(state.sub!=='全部'&&!subs.includes(state.sub))state.sub='全部';subRow.hidden=false;const base=TERMS.filter(t=>(state.domain==='全部'||t.domain===state.domain)&&t.cat===state.cat);$('#subcategoryChips').innerHTML=['全部',...subs].map(s=>`<button class="chip ${state.sub===s?'active':''}" data-sub="${esc(s)}">${esc(s)}<span class="n">${s==='全部'?base.length:base.filter(t=>t.sub===s).length}</span></button>`).join('');}$$('.domain-tab').forEach(b=>b.classList.toggle('active',b.dataset.domain===state.domain));$('#beginnerChip').classList.toggle('active',state.beginner);$('#favoriteChip').classList.toggle('active',state.favoriteOnly);}
+    function renderLibrary(){renderCategoryChips();const list=filteredTerms();$('#resultCount').innerHTML=`找到 <strong>${list.length}</strong> 条词汇`;$('#termGrid').innerHTML=list.length?list.map(termCard).join(''):`<div class="empty"><strong>还没有找到这个词</strong><span>试试更短的关键词，例如「光」「运镜」「梦」，或清空分类筛选。</span></div>`;$('#sortSelect').value=state.sort;}
+    function renderFavorites(){const list=TERMS.filter(t=>state.favorites.has(t.id));$('#favoriteGrid').innerHTML=list.length?list.map(termCard).join(''):`<div class="empty"><strong>收藏夹还是空的</strong><span>在词汇卡片右上角点一下星标，把喜欢的词留下来。</span><br><button class="btn btn-primary btn-small" data-route="library" style="margin-top:16px">去找第一个词</button></div>`;updateCounts();}
+    function updateCounts(){$('#favCount').textContent=state.favorites.size;$('#builderCount').textContent=state.selected.length;$('#sideCount').textContent=TERMS.length;$('#subCountAll').textContent=TERMS.length;$('#subCountPaint').textContent=TERMS.filter(t=>t.domain==='绘画').length;$('#subCountVideo').textContent=TERMS.filter(t=>t.domain==='视频').length;}
+    function toggleFavorite(id){if(state.favorites.has(id)){state.favorites.delete(id);toast('已取消收藏');}else{state.favorites.add(id);toast('已收藏，之后可以在「我的收藏」找到');}saveLocal();updateCounts();if(state.route==='favorites')renderFavorites();else renderLibrary();if($('#termDialog').open)openTerm(id,false);}
+    function addTerm(id,notify=true){if(!state.selected.includes(id)){state.selected.push(id);saveLocal();updateCounts();renderBuilder();if(notify)toast('已加入提示词工坊');}else if(notify)toast('这个词已经在工坊里了');if(state.route==='library')renderLibrary();}
+    function removeTerm(id){state.selected=state.selected.filter(x=>x!==id);saveLocal();updateCounts();renderBuilder();if(state.route==='library')renderLibrary();}
+    function sampleFor(t){if(t.example)return t.example;if(t.domain==='视频'){const map={'视频景别':`${t.zh}，一位旅人站在辽阔山谷中，远处云海缓慢流动。`,'镜头角度':`${t.zh}，一位旅人抬头看向高耸的未来建筑。`,'基础运镜':`${t.zh}，一位穿红色斗篷的女孩向前行走，镜头运动平稳，电影感。`,'进阶运镜':`${t.zh}，主体保持在画面中心，周围环境随镜头运动逐渐展开。`,'焦点':`${t.zh}，人物主体清晰，背景层次随焦点变化呈现。`,'镜头':`${t.zh}，画面透视、成像气质统一，主体突出。`,'速度':`${t.zh}，花瓣从枝头落下，动作快慢随节奏变化。`,'时间':`${t.zh}，光线、云层缓慢流动，时间被压缩或拉长。`,'转场':`${t.zh}，从雨夜城市切换到清晨海边，过渡自然。`,'剪辑':`${t.zh}，前后镜头组接流畅，叙事清晰。`,'分镜结构':`${t.zh}：一位旅人进入古老车站，开始下一段旅程。`,'视频风格':`雨后城市街道，一位旅人撑伞行走，${t.zh}。`,'声音':`${t.zh}，贴合画面空间、人物动作。`,'节奏':`${t.zh}，声音、剪辑点精确咬合。`,'情感':`一位旅人在车站重逢旧友又告别，${t.zh}，情绪由镜头节奏、色调共同传达。`,'氛围':`空荡的车站月台，灯光半明半暗，${t.zh}，整段笼罩统一气氛。`,'光影':`雨后城市街道，一位旅人撑伞行走，${t.zh}，光的方向、质感统一。`,'色调':`雨后城市街道，一位旅人撑伞行走，${t.zh}，画面颜色气质统一。`};return map[t.cat]||`${t.zh}，主体动作清晰，电影质感。`;}return `一位穿红色斗篷的女孩站在雨后的森林咖啡馆窗边，${t.zh}，${t.en}。`;}
+    function openTerm(id,show=true){const t=TERMS.find(x=>x.id===id);if(!t)return;const src=sourceOf(t.src),fav=state.favorites.has(id);$('#dialogBody').innerHTML=`<button class="dialog-close" data-close-dialog aria-label="关闭">✕</button><div class="dialog-kicker"><span class="domain-pill ${t.domain==='视频'?'video':''}">${t.domain}</span><span class="cat-pill">${esc(t.cat)}</span><span class="cat-pill sub-pill">${esc(t.sub)}</span>${t.beginner?'<span class="cat-pill">新手常用</span>':''}</div><h2 class="dialog-title">${esc(t.zh)}</h2><p class="dialog-en">${esc(t.en)}</p><div class="dialog-section"><h4>大白话解释</h4><p>${esc(t.def)}</p></div>${t.use?`<div class="dialog-section"><h4>什么时候用</h4><p>${esc(t.use)}</p></div>`:''}<div class="dialog-section"><h4>放进一句话里</h4><div class="example-box">${esc(sampleFor(t))}</div></div><div class="dialog-actions"><button class="btn btn-primary" data-add="${t.id}">${icon('plus')}<span>加入提示词工坊</span></button><button class="btn btn-outline" data-copy-en="${esc(t.en)}">${icon('copy')}<span>复制英文词</span></button><button class="btn btn-outline" data-fav="${t.id}">${icon('star')}<span>${fav?'取消收藏':'收藏'}</span></button></div><a class="dialog-source" href="${src.url}" target="_blank" rel="noopener">来源：${esc(src.title)} ↗</a>`;if(show&&!$('#termDialog').open)$('#termDialog').showModal();}
+    function renderBuilder(){const selected=state.selected.map(id=>TERMS.find(t=>t.id===id)).filter(Boolean);$('#selectedTerms').innerHTML=selected.length?selected.map(t=>`<span class="selected-term">${esc(t.zh)}<button data-remove="${t.id}" aria-label="移除 ${esc(t.zh)}">✕</button></span>`).join(''):'<span class="builder-placeholder">还没有选词。去词汇库按「＋」，或点击下方「换个示例」。</span>';$$('.language-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===state.lang));updatePrompt();}
+    function updatePrompt(){const selected=state.selected.map(id=>TERMS.find(t=>t.id===id)).filter(Boolean),subject=$('#subjectInput').value.trim(),negative=$('#negativeInput').value.trim();const value=t=>state.lang==='zh'?t.zh:state.lang==='en'?t.en:`${t.zh} / ${t.en}`;let parts=[];if(subject)parts.push(subject);parts.push(...selected.map(value));let out=parts.join(state.lang==='en'?', ':'，');if(negative)out+=(state.lang==='en'?' Avoid: ':' 避免：')+negative;$('#promptOutput').value=out;}
+    function openBuilder(){renderBuilder();$('#builderDrawer').classList.add('open');$('#builderOverlay').classList.add('open');setTimeout(()=>$('#subjectInput').focus(),250);}
+    function closeBuilder(){$('#builderDrawer').classList.remove('open');$('#builderOverlay').classList.remove('open');}
+    function fillExample(){const examples=[
+      {subject:'一位穿红色斗篷的女孩，站在雨后的森林咖啡馆窗边',terms:['中近景','柔和侧光','治愈','水彩','纸面纹理']},
+      {subject:'一位旅人独自站在辽阔雪原，远处是连绵山脉',terms:['拉镜头','大远景','黄金时刻','孤独','史诗感']},
+      {subject:'一瓶透明香水放在镜面平台上，周围散落白色花瓣',terms:['环绕镜头','特写','柔和侧光','高奢广告','浅景深']},
+      {subject:'男人站在空旷走廊尽头，表情从平静逐渐变为震惊',terms:['推镜头','中景','特写','悬疑','低调照明']}
+    ];const e=examples[state.builderExample++%examples.length];$('#subjectInput').value=e.subject;state.selected=[];e.terms.forEach(zh=>{const t=TERMS.find(x=>x.zh===zh);if(t&&!state.selected.includes(t.id))state.selected.push(t.id);});saveLocal();updateCounts();renderBuilder();toast('已填入一套示例，直接改主体就能用');}
+    async function copyText(text){if(!text){toast('先写一点内容或选择词汇');return;}try{await navigator.clipboard.writeText(text);toast('已复制到剪贴板');}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制到剪贴板');}}
+    function renderHome(){const featured=['主体','角色','动作','画风','媒介','光线','构图','基础运镜','转场','分镜结构'];$('#homeCategories').innerHTML=featured.map((c,i)=>{const ts=TERMS.filter(t=>t.cat===c),domain=ts[0]?.domain||'全部';return `<button class="category-card" data-home-cat="${c}" data-home-domain="${domain}"><span class="category-number">${String(i+1).padStart(2,'0')} / ${ts.length} 词</span><span class="arrow">↗</span><h3>${c}</h3><p>${(CAT_INFO[domain]||{})[c]||''}</p></button>`;}).join('');$('#termStat').textContent=TERMS.length;$('#catStat').textContent=new Set(TERMS.map(t=>t.domain+'|'+t.cat)).size;$('#sourceStat').textContent=SOURCES.length;}
+    const RECIPES=[{title:'温柔的手绘肖像',desc:'中近景 + 柔和侧光 + 治愈 + 水彩 + 纸面纹理',subject:'一位穿红色斗篷的女孩，站在雨后的森林咖啡馆窗边',terms:['中近景','柔和侧光','治愈','水彩','纸面纹理']},{title:'孤独而史诗的远行',desc:'拉镜头 + 大远景 + 黄金时刻 + 孤独 + 史诗感',subject:'一位旅人独自站在辽阔雪原，远处是连绵山脉',terms:['拉镜头','大远景','黄金时刻','孤独','史诗感']},{title:'悬疑走廊里的发现',desc:'推镜头 + 中景到特写 + 悬疑 + 低调照明',subject:'男人站在空旷走廊尽头，表情从平静逐渐变为震惊',terms:['推镜头','中景','特写','悬疑','低调照明']}];
+    function renderRecipes(){$('#recipes').innerHTML=RECIPES.map((r,i)=>`<div class="recipe"><div class="recipe-head"><div><h3>${r.title}</h3><p>${r.desc}</p></div><button class="btn btn-outline btn-small" data-recipe="${i}">放进工坊 ${icon('arrow')}</button></div></div>`).join('');}
+
+    document.addEventListener('click',e=>{
+      const routeBtn=e.target.closest('[data-route]');if(routeBtn){route(routeBtn.dataset.route);return;}
+      const openBtn=e.target.closest('[data-open]');if(openBtn){openTerm(openBtn.dataset.open);return;}
+      const fav=e.target.closest('[data-fav]');if(fav){toggleFavorite(fav.dataset.fav);return;}
+      const addBtn=e.target.closest('[data-add]');if(addBtn){addTerm(addBtn.dataset.add);return;}
+      const rem=e.target.closest('[data-remove]');if(rem){removeTerm(rem.dataset.remove);return;}
+      const sub=e.target.closest('[data-sub]');if(sub){state.sub=sub.dataset.sub;renderLibrary();return;}
+      const cat=e.target.closest('[data-cat]');if(cat){state.cat=cat.dataset.cat;state.sub='全部';renderLibrary();return;}
+      const homeCat=e.target.closest('[data-home-cat]');if(homeCat){openLibrary({domain:homeCat.dataset.homeDomain,cat:homeCat.dataset.homeCat});return;}
+      const dom=e.target.closest('[data-domain]');if(dom){state.domain=dom.dataset.domain;state.cat='全部';state.sub='全部';document.body.classList.remove('mobile-menu-open');if(state.route==='library')renderLibrary();else route('library');return;}
+      const intent=e.target.closest('[data-intent]');if(intent){openLibrary({domain:'全部',query:intent.dataset.intent});return;}
+      const copy=e.target.closest('[data-copy-en]');if(copy){copyText(copy.dataset.copyEn);return;}
+      if(e.target.closest('[data-close-dialog]')){$('#termDialog').close();return;}
+      if(e.target.closest('[data-open-builder]')){openBuilder();return;}
+      const lang=e.target.closest('[data-lang]');if(lang){state.lang=lang.dataset.lang;renderBuilder();return;}
+      const recipe=e.target.closest('[data-recipe]');if(recipe){const r=RECIPES[+recipe.dataset.recipe];$('#subjectInput').value=r.subject;state.selected=[];r.terms.forEach(zh=>{const t=TERMS.find(x=>x.zh===zh);if(t&&!state.selected.includes(t.id))state.selected.push(t.id);});saveLocal();updateCounts();openBuilder();return;}
+    });
+    $('#globalSearch').addEventListener('input',e=>{state.query=e.target.value;if(state.route!=='library'){state.domain='全部';state.cat='全部';state.sub='全部';route('library');}else renderLibrary();});
+    $('#globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter')openLibrary({domain:'全部',query:e.target.value});});
+    document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('#globalSearch').focus();}if(e.key==='Escape')closeBuilder();});
+    $('#menuBtn').addEventListener('click',()=>document.body.classList.toggle('mobile-menu-open'));
+    $('#libraryToggle').addEventListener('click',e=>{e.stopPropagation();const g=$('#libraryGroup');if(state.route==='library'){g.classList.toggle('expanded');}else{route('library');}});
+    $('#clearFilters').addEventListener('click',()=>{state.query='';state.cat='全部';state.sub='全部';state.domain='全部';state.beginner=false;state.favoriteOnly=false;state.sort='default';$('#globalSearch').value='';renderLibrary();});
+    $('#beginnerChip').addEventListener('click',()=>{state.beginner=!state.beginner;renderLibrary();});
+    $('#favoriteChip').addEventListener('click',()=>{state.favoriteOnly=!state.favoriteOnly;renderLibrary();});
+    $('#sortSelect').addEventListener('change',e=>{state.sort=e.target.value;renderLibrary();});
+    $('#randomBtn').addEventListener('click',()=>{const t=TERMS[Math.floor(Math.random()*TERMS.length)];openTerm(t.id);});
+    $('#closeBuilder').addEventListener('click',closeBuilder);$('#builderOverlay').addEventListener('click',closeBuilder);
+    $('#subjectInput').addEventListener('input',updatePrompt);$('#negativeInput').addEventListener('input',updatePrompt);
+    $('#clearBuilder').addEventListener('click',()=>{state.selected=[];saveLocal();updateCounts();renderBuilder();});
+    $('#builderExample').addEventListener('click',fillExample);$('#copyPrompt').addEventListener('click',()=>copyText($('#promptOutput').value));
+    $('#termDialog').addEventListener('click',e=>{if(e.target===$('#termDialog'))$('#termDialog').close();});
+    window.addEventListener('hashchange',()=>route(location.hash.slice(1)||'home'));
+    loadLocal();renderHome();renderRecipes();renderBuilder();updateCounts();route(location.hash.slice(1)||'home');
+  </script>
+</body>
+</html>
