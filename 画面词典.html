@@ -103,16 +103,6 @@
           <div class="stat"><strong id="catStat">0</strong><span>个画面维度</span></div>
           <div class="stat"><strong id="sourceStat">0</strong><span>份整理来源</span></div>
         </div>
-        <div class="section-head"><div><h2>我现在想要一种…</h2><p>从感觉出发，比从术语出发更容易。</p></div></div>
-        <div class="intent-grid">
-          <button class="intent" data-intent="梦幻"><span class="emoji">☁️</span><strong>梦幻一点</strong><span>空灵 / 柔光 / 梦境</span></button>
-          <button class="intent" data-intent="史诗"><span class="emoji">⛰️</span><strong>宏大震撼</strong><span>史诗 / 远景 / 环绕</span></button>
-          <button class="intent" data-intent="治愈"><span class="emoji">🌿</span><strong>温柔治愈</strong><span>宁静 / 暖色 / 日常</span></button>
-          <button class="intent" data-intent="悬疑"><span class="emoji">🌘</span><strong>神秘悬疑</strong><span>低调光 / 推镜 / 剪影</span></button>
-          <button class="intent" data-intent="真实"><span class="emoji">📷</span><strong>真实自然</strong><span>纪实 / 自然光 / 手持</span></button>
-        </div>
-        <div class="section-head"><div><h2>从一个画面维度开始</h2><p>像拼积木一样，一层一层把想象说清楚。</p></div><button class="text-link" data-route="library">查看全部 →</button></div>
-        <div class="category-grid" id="homeCategories"></div>
       </section>
 
       <section class="view" id="view-library">
@@ -1735,7 +1725,7 @@
       {subject:'男人站在空旷走廊尽头，表情从平静逐渐变为震惊',terms:['推镜头','中景','特写','悬疑','低调照明']}
     ];const e=examples[state.builderExample++%examples.length];$('#subjectInput').value=e.subject;state.selected=[];e.terms.forEach(zh=>{const t=TERMS.find(x=>x.zh===zh);if(t&&!state.selected.includes(t.id))state.selected.push(t.id);});saveLocal();updateCounts();renderBuilder();toast('已填入一套示例，直接改主体就能用');}
     async function copyText(text){if(!text){toast('先写一点内容或选择词汇');return;}try{await navigator.clipboard.writeText(text);toast('已复制到剪贴板');}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('已复制到剪贴板');}}
-    function renderHome(){const featured=['主体','角色','动作','画风','媒介','光线','构图','基础运镜','转场','分镜结构'];$('#homeCategories').innerHTML=featured.map((c,i)=>{const ts=TERMS.filter(t=>t.cat===c),domain=ts[0]?.domain||'全部';return `<button class="category-card" data-home-cat="${c}" data-home-domain="${domain}"><span class="category-number">${String(i+1).padStart(2,'0')} / ${ts.length} 词</span><span class="arrow">↗</span><h3>${c}</h3><p>${(CAT_INFO[domain]||{})[c]||''}</p></button>`;}).join('');$('#termStat').textContent=TERMS.length;$('#catStat').textContent=new Set(TERMS.map(t=>t.domain+'|'+t.cat)).size;$('#sourceStat').textContent=SOURCES.length;}
+    function renderHome(){$('#termStat').textContent=TERMS.length;$('#catStat').textContent=new Set(TERMS.map(t=>t.domain+'|'+t.cat)).size;$('#sourceStat').textContent=SOURCES.length;}
     const RECIPES=[{title:'温柔的手绘肖像',desc:'中近景 + 柔和侧光 + 治愈 + 水彩 + 纸面纹理',subject:'一位穿红色斗篷的女孩，站在雨后的森林咖啡馆窗边',terms:['中近景','柔和侧光','治愈','水彩','纸面纹理']},{title:'孤独而史诗的远行',desc:'拉镜头 + 大远景 + 黄金时刻 + 孤独 + 史诗感',subject:'一位旅人独自站在辽阔雪原，远处是连绵山脉',terms:['拉镜头','大远景','黄金时刻','孤独','史诗感']},{title:'悬疑走廊里的发现',desc:'推镜头 + 中景到特写 + 悬疑 + 低调照明',subject:'男人站在空旷走廊尽头，表情从平静逐渐变为震惊',terms:['推镜头','中景','特写','悬疑','低调照明']}];
     function renderRecipes(){$('#recipes').innerHTML=RECIPES.map((r,i)=>`<div class="recipe"><div class="recipe-head"><div><h3>${r.title}</h3><p>${r.desc}</p></div><button class="btn btn-outline btn-small" data-recipe="${i}">放进工坊 ${icon('arrow')}</button></div></div>`).join('');}
 
@@ -1747,9 +1737,7 @@
       const rem=e.target.closest('[data-remove]');if(rem){removeTerm(rem.dataset.remove);return;}
       const sub=e.target.closest('[data-sub]');if(sub){state.sub=sub.dataset.sub;renderLibrary();return;}
       const cat=e.target.closest('[data-cat]');if(cat){state.cat=cat.dataset.cat;state.sub='全部';renderLibrary();return;}
-      const homeCat=e.target.closest('[data-home-cat]');if(homeCat){openLibrary({domain:homeCat.dataset.homeDomain,cat:homeCat.dataset.homeCat});return;}
       const dom=e.target.closest('[data-domain]');if(dom){state.domain=dom.dataset.domain;state.cat='全部';state.sub='全部';document.body.classList.remove('mobile-menu-open');if(state.route==='library')renderLibrary();else route('library');return;}
-      const intent=e.target.closest('[data-intent]');if(intent){openLibrary({domain:'全部',query:intent.dataset.intent});return;}
       const copy=e.target.closest('[data-copy-en]');if(copy){copyText(copy.dataset.copyEn);return;}
       if(e.target.closest('[data-close-dialog]')){$('#termDialog').close();return;}
       if(e.target.closest('[data-open-builder]')){openBuilder();return;}
